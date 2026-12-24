@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/inventory.gd" id="1_dewil"]
+
+[node name="Inventory" type="CanvasLayer" unique_id=1405386575]
+layer = 2
+script = ExtResource("1_dewil")
+
+[node name="Icons" type="HBoxContainer" parent="." unique_id=1118937042]
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 6.0
+offset_bottom = 4.0
+
+[node name="Flames" type="HBoxContainer" parent="." unique_id=1904657172]
+offset_left = 396.0
+offset_top = 6.0
+offset_right = 474.0
+offset_bottom = 26.0
+alignment = 2

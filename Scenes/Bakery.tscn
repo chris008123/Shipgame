@@ -1,0 +1,217 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://Scripts/area.gd" id="1_2saaf"]
+[ext_resource type="TileSet" path="res://Assets/Tilesets/interior.tres" id="2_ais6m"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Interior/doormat.png" id="3_obji2"]
+[ext_resource type="Script" path="res://Scripts/interactable.gd" id="4_y2gb8"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Interior/window.png" id="5_7jfv2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Interior/oven.png" id="6_257yk"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Effects/light.png" id="7_0kykj"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Interior/table_bread.png" id="8_iywvm"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Interior/flour_sacks.png" id="9_dsnmk"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/barrel.png" id="10_snokq"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/crate.png" id="11_0hqhc"]
+[ext_resource type="PackedScene" path="res://Characters/Player.tscn" id="12_vfe1c"]
+[ext_resource type="Script" path="res://Scripts/player.gd" id="13_id5kp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wffhe"]
+size = Vector2(192, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bggsw"]
+size = Vector2(192, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mq5v6"]
+size = Vector2(16, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vrxd3"]
+size = Vector2(16, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5gbn"]
+size = Vector2(24, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0b24r"]
+size = Vector2(40, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85qoi"]
+size = Vector2(50, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7fs4"]
+size = Vector2(56, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahcly"]
+size = Vector2(34, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dlu0"]
+size = Vector2(40, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yg16v"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jni4d"]
+size = Vector2(24, 14)
+
+[node name="Bakery" type="Node2D" unique_id=1976907188]
+y_sort_enabled = true
+script = ExtResource("1_2saaf")
+
+[node name="Outside" type="ColorRect" parent="." unique_id=663396373]
+z_index = -3
+offset_right = 480.0
+offset_bottom = 270.0
+color = Color(0.02745098, 0.03137255, 0.05882353, 1)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1134720056]
+z_index = -2
+tile_map_data = PackedByteArray("AAAJAAQAAAACAAAAAAAKAAQAAAACAAAAAAALAAQAAAACAAAAAAAMAAQAAAACAAAAAAANAAQAAAACAAAAAAAOAAQAAAACAAAAAAAPAAQAAAACAAAAAAAQAAQAAAACAAAAAAARAAQAAAACAAAAAAASAAQAAAACAAAAAAATAAQAAAACAAAAAAAUAAQAAAACAAAAAAAJAAUAAAADAAAAAAAKAAUAAAADAAAAAAALAAUAAAADAAAAAAAMAAUAAAADAAAAAAANAAUAAAADAAAAAAAOAAUAAAADAAAAAAAPAAUAAAADAAAAAAAQAAUAAAADAAAAAAARAAUAAAADAAAAAAASAAUAAAADAAAAAAATAAUAAAADAAAAAAAUAAUAAAADAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAABAAAAAAALAAYAAAAAAAAAAAAMAAYAAAABAAAAAAANAAYAAAAAAAAAAAAOAAYAAAABAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAABAAAAAAARAAYAAAAAAAAAAAASAAYAAAABAAAAAAATAAYAAAAAAAAAAAAUAAYAAAABAAAAAAAJAAcAAAABAAAAAAAKAAcAAAAAAAAAAAALAAcAAAABAAAAAAAMAAcAAAAAAAAAAAANAAcAAAABAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAABAAAAAAAQAAcAAAAAAAAAAAARAAcAAAABAAAAAAASAAcAAAAAAAAAAAATAAcAAAABAAAAAAAUAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAABAAAAAAALAAgAAAAAAAAAAAAMAAgAAAABAAAAAAANAAgAAAAAAAAAAAAOAAgAAAABAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAABAAAAAAARAAgAAAAAAAAAAAASAAgAAAABAAAAAAATAAgAAAAAAAAAAAAUAAgAAAABAAAAAAAJAAkAAAABAAAAAAAKAAkAAAAAAAAAAAALAAkAAAABAAAAAAAMAAkAAAAAAAAAAAANAAkAAAABAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAABAAAAAAAQAAkAAAAAAAAAAAARAAkAAAABAAAAAAASAAkAAAAAAAAAAAATAAkAAAABAAAAAAAUAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAABAAAAAAALAAoAAAAAAAAAAAAMAAoAAAABAAAAAAANAAoAAAAAAAAAAAAOAAoAAAABAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAABAAAAAAARAAoAAAAAAAAAAAASAAoAAAABAAAAAAATAAoAAAAAAAAAAAAUAAoAAAABAAAAAAAJAAsAAAABAAAAAAAKAAsAAAAAAAAAAAALAAsAAAABAAAAAAAMAAsAAAAAAAAAAAANAAsAAAABAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAABAAAAAAAQAAsAAAAAAAAAAAARAAsAAAABAAAAAAASAAsAAAAAAAAAAAATAAsAAAABAAAAAAAUAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAwAAAABAAAAAAALAAwAAAAAAAAAAAAMAAwAAAABAAAAAAANAAwAAAAAAAAAAAAOAAwAAAABAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAABAAAAAAARAAwAAAAAAAAAAAASAAwAAAABAAAAAAATAAwAAAAAAAAAAAAUAAwAAAABAAAAAAA=")
+tile_set = ExtResource("2_ais6m")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=40895110]
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=966319225]
+position = Vector2(240, 80)
+shape = SubResource("RectangleShape2D_wffhe")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=1674139337]
+position = Vector2(240, 216)
+shape = SubResource("RectangleShape2D_bggsw")
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1972599708]
+position = Vector2(136, 136)
+shape = SubResource("RectangleShape2D_mq5v6")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1233950612]
+position = Vector2(344, 136)
+shape = SubResource("RectangleShape2D_vrxd3")
+
+[node name="Doormat" type="Node2D" parent="." unique_id=1648506538]
+z_index = -1
+position = Vector2(240, 208)
+
+[node name="Sprite" type="Sprite2D" parent="Doormat" unique_id=673591030]
+texture = ExtResource("3_obji2")
+centered = false
+offset = Vector2(-16, -14)
+
+[node name="Exit" type="Area2D" parent="." unique_id=1617621542]
+position = Vector2(240, 205)
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("4_y2gb8")
+event = "exit_bakery"
+walk_in = true
+
+[node name="Shape" type="CollisionShape2D" parent="Exit" unique_id=1616868125]
+shape = SubResource("RectangleShape2D_n5gbn")
+
+[node name="Start" type="Marker2D" parent="." unique_id=212342972]
+position = Vector2(240, 190)
+
+[node name="Door" type="Marker2D" parent="." unique_id=1216837802]
+position = Vector2(240, 190)
+
+[node name="NightTint" type="CanvasModulate" parent="." unique_id=1500308456]
+color = Color(0.29803923, 0.32941177, 0.53333336, 1)
+
+[node name="Window" type="Node2D" parent="." unique_id=1027693049]
+z_index = -1
+position = Vector2(270, 90)
+
+[node name="Sprite" type="Sprite2D" parent="Window" unique_id=531320917]
+texture = ExtResource("5_7jfv2")
+centered = false
+offset = Vector2(-12, -22)
+
+[node name="Oven" type="StaticBody2D" parent="." unique_id=2012965475]
+position = Vector2(172, 110)
+
+[node name="Sprite" type="Sprite2D" parent="Oven" unique_id=886692275]
+texture = ExtResource("6_257yk")
+centered = false
+offset = Vector2(-20, -48)
+
+[node name="Shape" type="CollisionShape2D" parent="Oven" unique_id=344378359]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_0b24r")
+
+[node name="Embers" type="PointLight2D" parent="Oven" unique_id=21117396]
+position = Vector2(0, -10)
+color = Color(1, 0.7019608, 0.34117648, 1)
+energy = 0.7
+texture = ExtResource("7_0kykj")
+texture_scale = 0.6770833
+
+[node name="TableBread" type="StaticBody2D" parent="." unique_id=2051382166]
+position = Vector2(216, 150)
+
+[node name="Sprite" type="Sprite2D" parent="TableBread" unique_id=776046615]
+texture = ExtResource("8_iywvm")
+centered = false
+offset = Vector2(-26, -30)
+
+[node name="Shape" type="CollisionShape2D" parent="TableBread" unique_id=113806845]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_85qoi")
+
+[node name="Look" type="Area2D" parent="TableBread" unique_id=719946718]
+position = Vector2(0, -9)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_y2gb8")
+event = "bread"
+prompt_height = 30.0
+
+[node name="Shape" type="CollisionShape2D" parent="TableBread/Look" unique_id=108870018]
+shape = SubResource("RectangleShape2D_f7fs4")
+
+[node name="FlourSacks" type="StaticBody2D" parent="." unique_id=1728201162]
+position = Vector2(308, 122)
+
+[node name="Sprite" type="Sprite2D" parent="FlourSacks" unique_id=1356408654]
+texture = ExtResource("9_dsnmk")
+centered = false
+offset = Vector2(-18, -30)
+
+[node name="Shape" type="CollisionShape2D" parent="FlourSacks" unique_id=309535101]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_ahcly")
+
+[node name="Look" type="Area2D" parent="FlourSacks" unique_id=594477649]
+position = Vector2(0, -7)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_y2gb8")
+event = "flour"
+prompt_height = 30.0
+
+[node name="Shape" type="CollisionShape2D" parent="FlourSacks/Look" unique_id=1187346786]
+shape = SubResource("RectangleShape2D_1dlu0")
+
+[node name="Barrel" type="StaticBody2D" parent="." unique_id=72556813]
+position = Vector2(322, 200)
+
+[node name="Sprite" type="Sprite2D" parent="Barrel" unique_id=918475228]
+texture = ExtResource("10_snokq")
+centered = false
+offset = Vector2(-12, -28)
+
+[node name="Shape" type="CollisionShape2D" parent="Barrel" unique_id=1285168603]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_yg16v")
+
+[node name="Crate" type="StaticBody2D" parent="." unique_id=1041613767]
+position = Vector2(160, 200)
+
+[node name="Sprite" type="Sprite2D" parent="Crate" unique_id=1972491036]
+texture = ExtResource("11_0hqhc")
+centered = false
+offset = Vector2(-13, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Crate" unique_id=1466835166]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_jni4d")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1816301034 instance=ExtResource("12_vfe1c")]
+position = Vector2(240, 190)
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("13_id5kp")

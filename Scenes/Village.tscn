@@ -1,0 +1,4823 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://Scripts/area.gd" id="1_gmdxi"]
+[ext_resource type="TileSet" path="res://Assets/Tilesets/terrain.tres" id="2_dsfak"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Effects/shadow.png" id="3_ilnrf"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/barrel.png" id="4_a8iud"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/bush0.png" id="5_vmbtv"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/bush1.png" id="6_l82s5"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/cart.png" id="7_6fxon"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/crate.png" id="8_kp5pv"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/fence.png" id="9_k31ey"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/fern.png" id="10_ko346"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/mushroom.png" id="11_14tr1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/pine0.png" id="12_drwsm"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/reeds.png" id="13_2igds"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/rock0.png" id="14_3fcnw"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/rock1.png" id="15_732sh"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/sign.png" id="16_kh5ht"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/stump.png" id="17_4d28c"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/toy_boat.png" id="18_7vrmy"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/tree0.png" id="19_8agg4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/tree1.png" id="20_nmaam"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/tree2.png" id="21_tnmce"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/tree_dead.png" id="22_knf4c"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/well.png" id="23_65smi"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/pine1.png" id="24_xgrec"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/house_red.png" id="25_vkcjd"]
+[ext_resource type="Script" path="res://Scripts/interactable.gd" id="26_yyoxn"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/house_blue.png" id="27_i7cvc"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/house_bakery.png" id="28_p63xb"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/house_shop.png" id="29_o6rsn"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/lantern_dark.png" id="30_is6hx"]
+[ext_resource type="Script" path="res://Scripts/gate.gd" id="31_gnn84"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Props/gate_closed.png" id="32_grevu"]
+[ext_resource type="Script" path="res://Scripts/idle_shade.gd" id="33_ll40f"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Characters/shade_baker.png" id="34_fxqvm"]
+[ext_resource type="Script" path="res://Scripts/sprite_loop.gd" id="35_1ckbh"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Characters/shade_baker_eyes.png" id="36_wawnh"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Characters/shade_child.png" id="37_quchj"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Characters/shade_child_eyes.png" id="38_p0w3s"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Characters/shade_elder.png" id="39_mmpd3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Characters/shade_elder_eyes.png" id="40_tjlu1"]
+[ext_resource type="PackedScene" path="res://Characters/Player.tscn" id="41_66y3a"]
+[ext_resource type="Script" path="res://Scripts/player.gd" id="42_c8b7s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22x76"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6udtl"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrhg8"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsm66"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01qp8"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2p4oq"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a2d8r"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3n0gs"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1cu3"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lf3km"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnagh"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_adoky"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sa5fu"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sy8c"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0ius"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xmpo"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vy7nj"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4etmp"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uilvj"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxgnv"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_elq2n"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8d23j"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfcax"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s23p4"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfhgr"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jakf6"]
+size = Vector2(24, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v17t0"]
+size = Vector2(24, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flsvc"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ioink"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsje7"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vfbdf"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flubc"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmnio"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qu6kq"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbv0k"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7eup"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxtuw"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ujg47"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_swsk3"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugtkh"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ba03k"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mu0pw"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2702t"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7uadc"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qcifi"]
+size = Vector2(8, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgp4m"]
+size = Vector2(22, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qs5du"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wu7mu"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t266k"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_je247"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rtahs"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al2d6"]
+size = Vector2(40, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0orp"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guwtw"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpxah"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xprxo"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mnxco"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ue5nk"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igjs8"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_weoqx"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f7f3n"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u6phr"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kj5ff"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cc8mm"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chav6"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_26elm"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwtc6"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jci5v"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fdkyi"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcaja"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w53gc"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjvhb"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2b2wc"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ivvk"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h0q7v"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_db4uu"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apptm"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_va4dy"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhud0"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f60ma"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6bl5"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58g61"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tw2gu"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvq1j"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0c17"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xxk7h"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jrwqy"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejp8w"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riwba"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ft712"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_itsyd"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_warnu"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hpeqh"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8hfa"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ew6df"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmlce"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w6nie"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jrw6m"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ayp6c"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ws4bu"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwrrr"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcqjj"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tilqe"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jodef"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rloue"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5fcxd"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5glfc"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qylij"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qr8mq"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gsvjs"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kvpf"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygigu"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfkdd"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wgsud"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7q53p"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_003fj"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pfyc5"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mppwv"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4p3i"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vil5"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_diwpv"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rn65i"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql05o"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iidhi"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_op7a7"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44iip"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_doqx5"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebhoc"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bc61u"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbjg7"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8aq8"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cbarw"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ca47"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b2qvk"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44bpf"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_172il"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ne6i"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqwwg"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwh80"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2bwu"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qyax"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ilpft"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hfakb"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vo8ba"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l47sc"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uuxfi"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a48nc"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_loxeu"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4tjpl"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qus4r"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y4ud5"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aaahv"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpktc"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6ywa"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ee23n"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kntsr"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhtdh"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mctu6"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghsnt"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fefqa"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ntm2"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ss20r"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ehau"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rasyx"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sxw37"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xylca"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7bc1s"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oogh1"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qvyv"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vmqmf"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c54eh"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ui04e"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_45nb3"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osapd"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fh88f"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyy4c"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fwtjr"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iicpp"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_toa8b"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34bif"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_repoo"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sak0k"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_odcm2"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnikq"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vmd80"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epxqb"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mddos"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_klart"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tn1s"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axjgs"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hklad"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2y0y7"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xfgoe"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8buc6"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i56iw"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oj2wr"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jy0b"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywfcx"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0t0np"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mercd"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ji2t4"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kunlk"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8o6c"]
+size = Vector2(12, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7p4hu"]
+size = Vector2(14, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wnmmy"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rgsaw"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1p7v"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7i7m"]
+size = Vector2(22, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vxdkp"]
+size = Vector2(96, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5236"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0w7r8"]
+size = Vector2(96, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5fqwh"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2fgh"]
+size = Vector2(96, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8co1"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfh1u"]
+size = Vector2(96, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xb2hn"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i5n4g"]
+size = Vector2(50, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6j67"]
+size = Vector2(56, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wao3c"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ruwra"]
+size = Vector2(20, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrnao"]
+size = Vector2(36, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnmjy"]
+size = Vector2(36, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nrmbt"]
+size = Vector2(28, 16)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ut8v3"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p65dd"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7iln"]
+size = Vector2(26, 24)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cntti"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7yfe"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wx38u"]
+size = Vector2(26, 24)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_y61t8"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jaj0s"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsrx2"]
+size = Vector2(26, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pinqb"]
+size = Vector2(16, 544)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_berxq"]
+size = Vector2(16, 544)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axobs"]
+size = Vector2(736, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w07bs"]
+size = Vector2(736, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5lwls"]
+size = Vector2(10, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccay2"]
+size = Vector2(10, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arssy"]
+size = Vector2(56, 12)
+
+[node name="Village" type="Node2D" unique_id=1394420386]
+y_sort_enabled = true
+script = ExtResource("1_gmdxi")
+camera_rect = Rect2i(0, 0, 736, 544)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=715828913]
+z_index = -1
+tile_map_data = PackedByteArray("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AAAOABAAAAACAAQAAAAPABAAAAAFAAcAAAAQABAAAAAEAAcAAAARABAAAAAEAAcAAAASABAAAAAGAAcAAAATABAAAAADAAQAAAAUABAAAAAAAAQAAAAVABAAAAABAAQAAAAWABAAAAACAAQAAAAXABAAAAADAAQAAAAYABAAAAAAAAQAAAAZABAAAAABAAQAAAAaABAAAAACAAQAAAAbABAAAAADAAQAAAAcABAAAAAFAAcAAAAdABAAAAAEAAcAAAAeABAAAAAGAAcAAAAfABAAAAADAAQAAAAgABAAAAAAAAQAAAAhABAAAAABAAQAAAAiABAAAAACAAQAAAAjABAAAAAHAAUAAAAkABAAAAAFAAQAAAAlABAAAAABAAAAAAAmABAAAAACAAAAAAAnABAAAAADAAAAAAAoABAAAAAAAAAAAAApABAAAAABAAAAAAAqABAAAAACAAAAAAArABAAAAAGAA4AAAAsABAAAAAAAAwAAAAtABAAAAABAAwAAAAAABEAAAAAAA0AAAABABEAAAABAA0AAAACABEAAAAFAA0AAAADABEAAAADAAEAAAAEABEAAAAAAAEAAAAFABEAAAABAAEAAAAGABEAAAACAAEAAAAHABEAAAADAAEAAAAIABEAAAAAAAEAAAAJABEAAAAGAAQAAAAKABEAAAAHAAYAAAALABEAAAADAAUAAAAMABEAAAAAAAUAAAANABEAAAABAAUAAAAOABEAAAACAAUAAAAPABEAAAADAAUAAAAQABEAAAAAAAUAAAARABEAAAABAAUAAAASABEAAAACAAUAAAATABEAAAADAAUAAAAUABEAAAAAAAUAAAAVABEAAAABAAUAAAAWABEAAAACAAUAAAAXABEAAAADAAUAAAAYABEAAAAAAAUAAAAZABEAAAABAAUAAAAaABEAAAACAAUAAAAbABEAAAADAAUAAAAcABEAAAAAAAUAAAAdABEAAAABAAUAAAAeABEAAAACAAUAAAAfABEAAAADAAUAAAAgABEAAAAAAAUAAAAhABEAAAABAAUAAAAiABEAAAACAAUAAAAjABEAAAAFAAUAAAAkABEAAAAAAAEAAAAlABEAAAABAAEAAAAmABEAAAACAAEAAAAnABEAAAADAAEAAAAoABEAAAAAAAEAAAApABEAAAABAAEAAAAqABEAAAACAAEAAAArABEAAAAGAA4AAAAsABEAAAAAAA0AAAAtABEAAAABAA0AAAAAABIAAAAAAA4AAAABABIAAAABAA4AAAACABIAAAAFAA0AAAADABIAAAADAAIAAAAEABIAAAAAAAIAAAAFABIAAAABAAIAAAAGABIAAAACAAIAAAAHABIAAAADAAIAAAAIABIAAAAAAAIAAAAJABIAAAABAAIAAAAKABIAAAAGAAQAAAALABIAAAAHAAQAAAAMABIAAAAHAAQAAAANABIAAAAHAAQAAAAOABIAAAAHAAYAAAAPABIAAAADAAYAAAAQABIAAAAAAAYAAAARABIAAAABAAYAAAASABIAAAACAAYAAAATABIAAAADAAYAAAAUABIAAAAAAAYAAAAVABIAAAABAAYAAAAWABIAAAACAAYAAAAXABIAAAADAAYAAAAYABIAAAAAAAYAAAAZABIAAAABAAYAAAAaABIAAAACAAYAAAAbABIAAAADAAYAAAAcABIAAAAAAAYAAAAdABIAAAABAAYAAAAeABIAAAACAAYAAAAfABIAAAADAAYAAAAgABIAAAAHAAUAAAAhABIAAAAHAAQAAAAiABIAAAAHAAQAAAAjABIAAAAFAAQAAAAkABIAAAAAAAIAAAAlABIAAAABAAIAAAAmABIAAAACAAIAAAAnABIAAAADAAIAAAAoABIAAAAAAAIAAAApABIAAAABAAIAAAAqABIAAAACAAIAAAArABIAAAAGAA4AAAAsABIAAAAAAA4AAAAtABIAAAABAA4AAAAAABMAAAAAAA8AAAABABMAAAABAA8AAAACABMAAAAFAA0AAAADABMAAAADAAMAAAAEABMAAAAAAAMAAAAFABMAAAABAAMAAAAGABMAAAACAAMAAAAHABMAAAADAAMAAAAIABMAAAAAAAMAAAAJABMAAAABAAMAAAAKABMAAAACAAMAAAALABMAAAADAAMAAAAMABMAAAAAAAMAAAANABMAAAABAAMAAAAOABMAAAAGAAQAAAAPABMAAAAHAAQAAAAQABMAAAAHAAYAAAARABMAAAABAAcAAAASABMAAAACAAcAAAATABMAAAADAAcAAAAUABMAAAAAAAcAAAAVABMAAAABAAcAAAAWABMAAAACAAcAAAAXABMAAAADAAcAAAAYABMAAAAAAAcAAAAZABMAAAABAAcAAAAaABMAAAACAAcAAAAbABMAAAADAAcAAAAcABMAAAAAAAcAAAAdABMAAAAHAAUAAAAeABMAAAAHAAQAAAAfABMAAAAHAAQAAAAgABMAAAAFAAQAAAAhABMAAAABAAMAAAAiABMAAAACAAMAAAAjABMAAAADAAMAAAAkABMAAAAAAAMAAAAlABMAAAABAAMAAAAmABMAAAACAAMAAAAnABMAAAADAAMAAAAoABMAAAAAAAMAAAApABMAAAABAAMAAAAqABMAAAACAAMAAAArABMAAAAGAA4AAAAsABMAAAAAAA8AAAAtABMAAAABAA8AAAAAABQAAAAAAAwAAAABABQAAAABAAwAAAACABQAAAAFAA0AAAADABQAAAADAAAAAAAEABQAAAAAAAAAAAAFABQAAAABAAAAAAAGABQAAAACAAAAAAAHABQAAAADAAAAAAAIABQAAAAAAAAAAAAJABQAAAABAAAAAAAKABQAAAACAAAAAAALABQAAAADAAAAAAAMABQAAAAAAAAAAAANABQAAAABAAAAAAAOABQAAAACAAAAAAAPABQAAAADAAAAAAAQABQAAAAGAAYAAAARABQAAAABAAQAAAASABQAAAACAAQAAAATABQAAAADAAQAAAAUABQAAAAAAAQAAAAVABQAAAABAAQAAAAWABQAAAACAAQAAAAXABQAAAADAAQAAAAYABQAAAAAAAQAAAAZABQAAAABAAQAAAAaABQAAAACAAQAAAAbABQAAAADAAQAAAAcABQAAAAAAAQAAAAdABQAAAAFAAUAAAAeABQAAAACAAAAAAAfABQAAAADAAAAAAAgABQAAAAAAAAAAAAhABQAAAABAAAAAAAiABQAAAACAAAAAAAjABQAAAADAAAAAAAkABQAAAAAAAAAAAAlABQAAAABAAAAAAAmABQAAAACAAAAAAAnABQAAAADAAAAAAAoABQAAAAAAAAAAAApABQAAAABAAAAAAAqABQAAAACAAAAAAArABQAAAAGAA4AAAAsABQAAAAAAAwAAAAtABQAAAABAAwAAAAAABUAAAAAAA0AAAABABUAAAABAA0AAAACABUAAAAFAA0AAAADABUAAAADAAEAAAAEABUAAAAAAAEAAAAFABUAAAABAAEAAAAGABUAAAACAAEAAAAHABUAAAADAAEAAAAIABUAAAAAAAEAAAAJABUAAAABAAEAAAAKABUAAAACAAEAAAALABUAAAADAAEAAAAMABUAAAAAAAEAAAANABUAAAABAAEAAAAOABUAAAACAAEAAAAPABUAAAAEAAYAAAAQABUAAAAGAAcAAAARABUAAAABAAUAAAASABUAAAACAAUAAAATABUAAAADAAUAAAAUABUAAAAAAAUAAAAVABUAAAABAAUAAAAWABUAAAACAAUAAAAXABUAAAADAAUAAAAYABUAAAAAAAUAAAAZABUAAAABAAUAAAAaABUAAAACAAUAAAAbABUAAAADAAUAAAAcABUAAAAAAAUAAAAdABUAAAAFAAcAAAAeABUAAAAEAAcAAAAfABUAAAAEAAUAAAAgABUAAAAAAAEAAAAhABUAAAABAAEAAAAiABUAAAACAAEAAAAjABUAAAADAAEAAAAkABUAAAAAAAEAAAAlABUAAAABAAEAAAAmABUAAAACAAEAAAAnABUAAAADAAEAAAAoABUAAAAAAAEAAAApABUAAAABAAEAAAAqABUAAAACAAEAAAArABUAAAAGAA4AAAAsABUAAAAAAA0AAAAtABUAAAABAA0AAAAAABYAAAAAAA4AAAABABYAAAABAA4AAAACABYAAAAFAA0AAAADABYAAAADAAIAAAAEABYAAAAAAAIAAAAFABYAAAABAAIAAAAGABYAAAACAAIAAAAHABYAAAADAAIAAAAIABYAAAAAAAIAAAAJABYAAAABAAIAAAAKABYAAAACAAIAAAALABYAAAADAAIAAAAMABYAAAAAAAIAAAANABYAAAABAAIAAAAOABYAAAAEAAYAAAAPABYAAAAGAAcAAAAQABYAAAAAAAYAAAARABYAAAABAAYAAAASABYAAAACAAYAAAATABYAAAAHAAUAAAAUABYAAAAHAAQAAAAVABYAAAAHAAQAAAAWABYAAAAHAAYAAAAXABYAAAADAAYAAAAYABYAAAAHAAUAAAAZABYAAAAHAAQAAAAaABYAAAAHAAYAAAAbABYAAAADAAYAAAAcABYAAAAAAAYAAAAdABYAAAABAAYAAAAeABYAAAACAAYAAAAfABYAAAAFAAUAAAAgABYAAAAAAAIAAAAhABYAAAABAAIAAAAiABYAAAACAAIAAAAjABYAAAADAAIAAAAkABYAAAAAAAIAAAAlABYAAAABAAIAAAAmABYAAAACAAIAAAAnABYAAAADAAIAAAAoABYAAAAAAAIAAAApABYAAAABAAIAAAAqABYAAAACAAIAAAArABYAAAAGAA4AAAAsABYAAAAAAA4AAAAtABYAAAABAA4AAAAAABcAAAAAAA8AAAABABcAAAABAA8AAAACABcAAAAFAA0AAAADABcAAAADAAMAAAAEABcAAAAAAAMAAAAFABcAAAABAAMAAAAGABcAAAACAAMAAAAHABcAAAADAAMAAAAIABcAAAAAAAMAAAAJABcAAAABAAMAAAAKABcAAAACAAMAAAALABcAAAADAAMAAAAMABcAAAAAAAMAAAANABcAAAAEAAYAAAAOABcAAAAGAAcAAAAPABcAAAADAAcAAAAQABcAAAAAAAcAAAARABcAAAAHAAUAAAASABcAAAAHAAQAAAATABcAAAAFAAQAAAAUABcAAAAAAAMAAAAVABcAAAABAAMAAAAWABcAAAAGAAQAAAAXABcAAAAHAAQAAAAYABcAAAAFAAQAAAAZABcAAAABAAMAAAAaABcAAAAGAAQAAAAbABcAAAAHAAQAAAAcABcAAAAHAAYAAAAdABcAAAABAAcAAAAeABcAAAACAAcAAAAfABcAAAAFAAUAAAAgABcAAAAAAAMAAAAhABcAAAABAAMAAAAiABcAAAACAAMAAAAjABcAAAADAAMAAAAkABcAAAAAAAMAAAAlABcAAAABAAMAAAAmABcAAAACAAMAAAAnABcAAAADAAMAAAAoABcAAAAAAAMAAAApABcAAAABAAMAAAAqABcAAAACAAMAAAArABcAAAAGAA4AAAAsABcAAAAAAA8AAAAtABcAAAABAA8AAAAAABgAAAAAAAwAAAABABgAAAABAAwAAAACABgAAAAFAA0AAAADABgAAAADAAAAAAAEABgAAAAAAAAAAAAFABgAAAABAAAAAAAGABgAAAACAAAAAAAHABgAAAADAAAAAAAIABgAAAAAAAAAAAAJABgAAAABAAAAAAAKABgAAAACAAAAAAALABgAAAADAAAAAAAMABgAAAAEAAYAAAANABgAAAAGAAcAAAAOABgAAAACAAQAAAAPABgAAAADAAQAAAAQABgAAAAHAAUAAAARABgAAAAFAAQAAAASABgAAAACAAAAAAATABgAAAADAAAAAAAUABgAAAAAAAAAAAAVABgAAAABAAAAAAAWABgAAAACAAAAAAAXABgAAAADAAAAAAAYABgAAAAAAAAAAAAZABgAAAABAAAAAAAaABgAAAACAAAAAAAbABgAAAADAAAAAAAcABgAAAAGAAQAAAAdABgAAAAHAAYAAAAeABgAAAACAAQAAAAfABgAAAAFAAcAAAAgABgAAAAEAAUAAAAhABgAAAABAAAAAAAiABgAAAACAAAAAAAjABgAAAADAAAAAAAkABgAAAAAAAAAAAAlABgAAAABAAAAAAAmABgAAAACAAAAAAAnABgAAAADAAAAAAAoABgAAAAAAAAAAAApABgAAAABAAAAAAAqABgAAAACAAAAAAArABgAAAAGAA4AAAAsABgAAAAAAAwAAAAtABgAAAABAAwAAAAAABkAAAAAAA0AAAABABkAAAABAA0AAAACABkAAAAFAA0AAAADABkAAAADAAEAAAAEABkAAAAAAAEAAAAFABkAAAABAAEAAAAGABkAAAACAAEAAAAHABkAAAADAAEAAAAIABkAAAAAAAEAAAAJABkAAAABAAEAAAAKABkAAAACAAEAAAALABkAAAAEAAYAAAAMABkAAAAGAAcAAAANABkAAAABAAUAAAAOABkAAAACAAUAAAAPABkAAAADAAUAAAAQABkAAAAFAAUAAAARABkAAAABAAEAAAASABkAAAACAAEAAAATABkAAAADAAEAAAAUABkAAAAEAAoAAAAVABkAAAAEAAsAAAAWABkAAAAEAAsAAAAXABkAAAAEAAsAAAAYABkAAAAEAAsAAAAZABkAAAAEAAsAAAAaABkAAAAEAAkAAAAbABkAAAADAAEAAAAcABkAAAAAAAEAAAAdABkAAAAGAAYAAAAeABkAAAACAAUAAAAfABkAAAADAAUAAAAgABkAAAAFAAcAAAAhABkAAAAEAAcAAAAiABkAAAAEAAUAAAAjABkAAAADAAEAAAAkABkAAAAAAAEAAAAlABkAAAABAAEAAAAmABkAAAACAAEAAAAnABkAAAADAAEAAAAoABkAAAAAAAEAAAApABkAAAABAAEAAAAqABkAAAACAAEAAAArABkAAAAGAA4AAAAsABkAAAAAAA0AAAAtABkAAAABAA0AAAAAABoAAAAAAA4AAAABABoAAAABAA4AAAACABoAAAAFAA0AAAADABoAAAADAAIAAAAEABoAAAAAAAIAAAAFABoAAAABAAIAAAAGABoAAAACAAIAAAAHABoAAAADAAIAAAAIABoAAAAAAAIAAAAJABoAAAABAAIAAAAKABoAAAACAAIAAAALABoAAAAGAAYAAAAMABoAAAAAAAYAAAANABoAAAABAAYAAAAOABoAAAACAAYAAAAPABoAAAAHAAUAAAAQABoAAAAFAAQAAAARABoAAAABAAIAAAASABoAAAACAAIAAAATABoAAAAEAAoAAAAUABoAAAAGAAsAAAAVABoAAAABAAoAAAAWABoAAAACAAoAAAAXABoAAAADAAoAAAAYABoAAAAAAAoAAAAZABoAAAABAAoAAAAaABoAAAAFAAsAAAAbABoAAAAEAAkAAAAcABoAAAAAAAIAAAAdABoAAAAGAAYAAAAeABoAAAACAAYAAAAfABoAAAADAAYAAAAgABoAAAAAAAYAAAAhABoAAAABAAYAAAAiABoAAAAFAAcAAAAjABoAAAAEAAUAAAAkABoAAAAAAAIAAAAlABoAAAABAAIAAAAmABoAAAACAAIAAAAnABoAAAADAAIAAAAoABoAAAAAAAIAAAApABoAAAABAAIAAAAqABoAAAACAAIAAAArABoAAAAGAA4AAAAsABoAAAAAAA4AAAAtABoAAAABAA4AAAAAABsAAAAAAA8AAAABABsAAAABAA8AAAACABsAAAAFAA0AAAADABsAAAADAAMAAAAEABsAAAAAAAMAAAAFABsAAAABAAMAAAAGABsAAAACAAMAAAAHABsAAAAEAAYAAAAIABsAAAAEAAcAAAAJABsAAAAEAAcAAAAKABsAAAAEAAcAAAALABsAAAAGAAcAAAAMABsAAAAAAAcAAAANABsAAAABAAcAAAAOABsAAAAHAAUAAAAPABsAAAAFAAQAAAAQABsAAAAAAAMAAAARABsAAAABAAMAAAASABsAAAAEAAoAAAATABsAAAAGAAsAAAAUABsAAAAAAAsAAAAVABsAAAABAAsAAAAWABsAAAACAAsAAAAXABsAAAADAAsAAAAYABsAAAAAAAsAAAAZABsAAAABAAsAAAAaABsAAAACAAsAAAAbABsAAAAFAAkAAAAcABsAAAAAAAMAAAAdABsAAAAGAAQAAAAeABsAAAAHAAQAAAAfABsAAAAHAAYAAAAgABsAAAAAAAcAAAAhABsAAAABAAcAAAAiABsAAAACAAcAAAAjABsAAAAFAAcAAAAkABsAAAAEAAcAAAAlABsAAAAEAAUAAAAmABsAAAACAAMAAAAnABsAAAADAAMAAAAoABsAAAAAAAMAAAApABsAAAABAAMAAAAqABsAAAACAAMAAAArABsAAAAGAA4AAAAsABsAAAAAAA8AAAAtABsAAAABAA8AAAAAABwAAAAAAAwAAAABABwAAAABAAwAAAACABwAAAAFAA0AAAADABwAAAADAAAAAAAEABwAAAAAAAAAAAAFABwAAAABAAAAAAAGABwAAAACAAAAAAAHABwAAAAGAAQAAAAIABwAAAAHAAYAAAAJABwAAAABAAQAAAAKABwAAAACAAQAAAALABwAAAAHAAUAAAAMABwAAAAHAAQAAAANABwAAAAHAAQAAAAOABwAAAAFAAQAAAAPABwAAAADAAAAAAAQABwAAAAAAAAAAAARABwAAAABAAAAAAASABwAAAAGAAoAAAATABwAAAADAAgAAAAUABwAAAAAAAgAAAAVABwAAAABAAgAAAAWABwAAAACAAgAAAAXABwAAAADAAgAAAAYABwAAAAAAAgAAAAZABwAAAABAAgAAAAaABwAAAACAAgAAAAbABwAAAAFAAkAAAAcABwAAAAAAAAAAAAdABwAAAABAAAAAAAeABwAAAACAAAAAAAfABwAAAAGAAQAAAAgABwAAAAHAAQAAAAhABwAAAAHAAQAAAAiABwAAAAHAAYAAAAjABwAAAADAAQAAAAkABwAAAAAAAQAAAAlABwAAAAFAAUAAAAmABwAAAACAAAAAAAnABwAAAADAAAAAAAoABwAAAAAAAAAAAApABwAAAABAAAAAAAqABwAAAACAAAAAAArABwAAAAGAA4AAAAsABwAAAAAAAwAAAAtABwAAAABAAwAAAAAAB0AAAAAAA0AAAABAB0AAAABAA0AAAACAB0AAAAFAA0AAAADAB0AAAADAAEAAAAEAB0AAAAAAAEAAAAFAB0AAAABAAEAAAAGAB0AAAACAAEAAAAHAB0AAAADAAEAAAAIAB0AAAAGAAQAAAAJAB0AAAAHAAQAAAAKAB0AAAAHAAQAAAALAB0AAAAFAAQAAAAMAB0AAAAAAAEAAAANAB0AAAABAAEAAAAOAB0AAAACAAEAAAAPAB0AAAADAAEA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AAAcACAAAAAAAAwAAAAdACAAAAABAAwAAAAeACAAAAACAAwAAAAfACAAAAADAAwAAAAgACAAAAAAAAwAAAAhACAAAAABAAwAAAAiACAAAAACAAwAAAAjACAAAAADAAwAAAAkACAAAAAAAAwAAAAlACAAAAABAAwAAAAmACAAAAACAAwAAAAnACAAAAADAAwAAAAoACAAAAAAAAwAAAApACAAAAABAAwAAAAqACAAAAACAAwAAAArACAAAAADAAwAAAAsACAAAAAAAAwAAAAtACAAAAABAAwAAAAAACEAAAAAAA0AAAABACEAAAABAA0AAAACACEAAAACAA0AAAADACEAAAADAA0AAAAEACEAAAAAAA0AAAAFACEAAAABAA0AAAAGACEAAAACAA0AAAAHACEAAAADAA0AAAAIACEAAAAAAA0AAAAJACEAAAABAA0AAAAKACEAAAACAA0AAAALACEAAAADAA0AAAAMACEAAAAAAA0AAAANACEAAAABAA0AAAAOACEAAAACAA0AAAAPACEAAAADAA0AAAAQACEAAAAAAA0AAAARACEAAAABAA0AAAASACEAAAACAA0AAAATACEAAAADAA0AAAAUACEAAAAAAA0AAAAVACEAAAABAA0AAAAWACEAAAACAA0AAAAXACEAAAADAA0AAAAYACEAAAAAAA0AAAAZACEAAAABAA0AAAAaACEAAAACAA0AAAAbACEAAAADAA0AAAAcACEAAAAAAA0AAAAdACEAAAABAA0AAAAeACEAAAACAA0AAAAfACEAAAADAA0AAAAgACEAAAAAAA0AAAAhACEAAAABAA0AAAAiACEAAAACAA0AAAAjACEAAAADAA0AAAAkACEAAAAAAA0AAAAlACEAAAABAA0AAAAmACEAAAACAA0AAAAnACEAAAADAA0AAAAoACEAAAAAAA0AAAApACEAAAABAA0AAAAqACEAAAACAA0AAAArACEAAAADAA0AAAAsACEAAAAAAA0AAAAtACEAAAABAA0AAAA=")
+tile_set = ExtResource("2_dsfak")
+
+[node name="Props" type="Node2D" parent="." unique_id=219873944]
+y_sort_enabled = true
+
+[node name="Barrel" type="StaticBody2D" parent="Props" unique_id=1217526563]
+position = Vector2(652, 227)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Barrel" unique_id=1223255364]
+position = Vector2(3, -2)
+scale = Vector2(0.675, 0.675)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Barrel" unique_id=473558782]
+texture = ExtResource("4_a8iud")
+centered = false
+offset = Vector2(-12, -28)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Barrel" unique_id=1526797478]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_22x76")
+
+[node name="Barrel2" type="StaticBody2D" parent="Props" unique_id=459704220]
+position = Vector2(670, 235)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Barrel2" unique_id=1904864183]
+position = Vector2(3, -2)
+scale = Vector2(0.675, 0.675)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Barrel2" unique_id=627340035]
+texture = ExtResource("4_a8iud")
+centered = false
+offset = Vector2(-12, -28)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Barrel2" unique_id=1194582355]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_6udtl")
+
+[node name="Bush0" type="StaticBody2D" parent="Props" unique_id=500584554]
+position = Vector2(437, 34)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush0" unique_id=697740467]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush0" unique_id=2043702096]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush0" unique_id=1990034762]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_lrhg8")
+
+[node name="Bush1" type="StaticBody2D" parent="Props" unique_id=777956045]
+position = Vector2(304, 35)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush1" unique_id=920272126]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush1" unique_id=1240615505]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush1" unique_id=1849583077]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_xsm66")
+
+[node name="Bush2" type="StaticBody2D" parent="Props" unique_id=436632038]
+position = Vector2(123, 64)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush2" unique_id=433113119]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush2" unique_id=1276135804]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush2" unique_id=736360127]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_01qp8")
+
+[node name="Bush3" type="StaticBody2D" parent="Props" unique_id=600417167]
+position = Vector2(603, 80)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush3" unique_id=1945908295]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush3" unique_id=2043892065]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush3" unique_id=716082689]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_2p4oq")
+
+[node name="Bush4" type="StaticBody2D" parent="Props" unique_id=1694745260]
+position = Vector2(30, 215)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush4" unique_id=1276387603]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush4" unique_id=176557602]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush4" unique_id=1529464194]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_a2d8r")
+
+[node name="Bush5" type="StaticBody2D" parent="Props" unique_id=1221096582]
+position = Vector2(688, 352)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush5" unique_id=1757730832]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush5" unique_id=420997609]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush5" unique_id=1875706261]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_3n0gs")
+
+[node name="Bush6" type="StaticBody2D" parent="Props" unique_id=5654704]
+position = Vector2(355, 379)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush6" unique_id=136636838]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush6" unique_id=1811073266]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush6" unique_id=1287669314]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_h1cu3")
+
+[node name="Bush7" type="StaticBody2D" parent="Props" unique_id=1000973901]
+position = Vector2(295, 405)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush7" unique_id=821915986]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush7" unique_id=1432929605]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush7" unique_id=515438082]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_lf3km")
+
+[node name="Bush8" type="StaticBody2D" parent="Props" unique_id=1634973499]
+position = Vector2(232, 472)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush8" unique_id=176835293]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush8" unique_id=370672895]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush8" unique_id=1392502000]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_hnagh")
+
+[node name="Bush9" type="StaticBody2D" parent="Props" unique_id=357114123]
+position = Vector2(632, 505)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush9" unique_id=330833862]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush9" unique_id=188584625]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush9" unique_id=131119231]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_adoky")
+
+[node name="Bush10" type="StaticBody2D" parent="Props" unique_id=1527432822]
+position = Vector2(500, 519)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush10" unique_id=1720725880]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush10" unique_id=1695817398]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush10" unique_id=745824208]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_sa5fu")
+
+[node name="Bush11" type="StaticBody2D" parent="Props" unique_id=1685676338]
+position = Vector2(569, 521)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush11" unique_id=1410846742]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush11" unique_id=1982041587]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush11" unique_id=922709296]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_1sy8c")
+
+[node name="Bush12" type="StaticBody2D" parent="Props" unique_id=2102872595]
+position = Vector2(597, 532)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush12" unique_id=1028042656]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush12" unique_id=1119030368]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush12" unique_id=2031504755]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_r0ius")
+
+[node name="Bush13" type="StaticBody2D" parent="Props" unique_id=1362315920]
+position = Vector2(621, 544)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush13" unique_id=2056016871]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush13" unique_id=1081081649]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush13" unique_id=1243474774]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_6xmpo")
+
+[node name="Bush14" type="StaticBody2D" parent="Props" unique_id=622725427]
+position = Vector2(640, 78)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush14" unique_id=920047565]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush14" unique_id=2064895099]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush14" unique_id=983242358]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_vy7nj")
+
+[node name="Bush15" type="StaticBody2D" parent="Props" unique_id=1618021721]
+position = Vector2(104, 244)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush15" unique_id=873672152]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush15" unique_id=2015797800]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush15" unique_id=720845847]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_4etmp")
+
+[node name="Bush16" type="StaticBody2D" parent="Props" unique_id=458198551]
+position = Vector2(46, 343)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush16" unique_id=342064113]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush16" unique_id=1319034253]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush16" unique_id=445627552]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_uilvj")
+
+[node name="Bush17" type="StaticBody2D" parent="Props" unique_id=499136245]
+position = Vector2(673, 464)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush17" unique_id=2078593665]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush17" unique_id=143974574]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush17" unique_id=804228770]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_qxgnv")
+
+[node name="Bush18" type="StaticBody2D" parent="Props" unique_id=668739392]
+position = Vector2(432, 518)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush18" unique_id=1117259217]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush18" unique_id=1358123665]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush18" unique_id=1575524724]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_elq2n")
+
+[node name="Bush19" type="StaticBody2D" parent="Props" unique_id=1442981925]
+position = Vector2(230, 520)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush19" unique_id=720535439]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush19" unique_id=2089817327]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush19" unique_id=1477807806]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_8d23j")
+
+[node name="Bush20" type="StaticBody2D" parent="Props" unique_id=1040450975]
+position = Vector2(354, 522)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush20" unique_id=1328473819]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush20" unique_id=63230950]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush20" unique_id=631715536]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_tfcax")
+
+[node name="Bush21" type="StaticBody2D" parent="Props" unique_id=1263764861]
+position = Vector2(275, 526)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush21" unique_id=1427156913]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush21" unique_id=1319048862]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush21" unique_id=1716816960]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_s23p4")
+
+[node name="Cart" type="StaticBody2D" parent="Props" unique_id=1207569871]
+position = Vector2(488, 230)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Cart" unique_id=206982490]
+position = Vector2(3, -2)
+scale = Vector2(1.4625, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Cart" unique_id=1854543695]
+texture = ExtResource("7_6fxon")
+centered = false
+offset = Vector2(-26, -42)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Cart" unique_id=1791446679]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_kfhgr")
+
+[node name="Crate" type="StaticBody2D" parent="Props" unique_id=1854244290]
+position = Vector2(520, 216)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Crate" unique_id=903630930]
+position = Vector2(3, -2)
+scale = Vector2(0.73125, 0.73125)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Crate" unique_id=1413264130]
+texture = ExtResource("8_kp5pv")
+centered = false
+offset = Vector2(-13, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Crate" unique_id=1005379800]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_jakf6")
+
+[node name="Crate2" type="StaticBody2D" parent="Props" unique_id=1038861074]
+position = Vector2(81, 454)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Crate2" unique_id=1232393156]
+position = Vector2(3, -2)
+scale = Vector2(0.73125, 0.73125)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Crate2" unique_id=1097275461]
+texture = ExtResource("8_kp5pv")
+centered = false
+offset = Vector2(-13, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Crate2" unique_id=188576239]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_v17t0")
+
+[node name="Fence" type="StaticBody2D" parent="Props" unique_id=2040667976]
+position = Vector2(526, 99)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Fence" unique_id=1684804443]
+position = Vector2(3, -2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fence" unique_id=1468899350]
+texture = ExtResource("9_k31ey")
+centered = false
+offset = Vector2(-16, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Fence" unique_id=690559738]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_flsvc")
+
+[node name="Fence2" type="StaticBody2D" parent="Props" unique_id=53818109]
+position = Vector2(494, 99)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Fence2" unique_id=10122692]
+position = Vector2(3, -2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fence2" unique_id=2054740524]
+texture = ExtResource("9_k31ey")
+centered = false
+offset = Vector2(-16, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Fence2" unique_id=701783358]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ioink")
+
+[node name="Fence3" type="StaticBody2D" parent="Props" unique_id=128987114]
+position = Vector2(296, 99)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Fence3" unique_id=724828651]
+position = Vector2(3, -2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fence3" unique_id=1653126792]
+texture = ExtResource("9_k31ey")
+centered = false
+offset = Vector2(-16, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Fence3" unique_id=1465981987]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_vsje7")
+
+[node name="Fence4" type="StaticBody2D" parent="Props" unique_id=20387249]
+position = Vector2(264, 99)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Fence4" unique_id=1343145004]
+position = Vector2(3, -2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fence4" unique_id=1439146531]
+texture = ExtResource("9_k31ey")
+centered = false
+offset = Vector2(-16, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Fence4" unique_id=1399313000]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_vfbdf")
+
+[node name="Fence5" type="StaticBody2D" parent="Props" unique_id=2147108067]
+position = Vector2(232, 99)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Fence5" unique_id=577194165]
+position = Vector2(3, -2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fence5" unique_id=992041357]
+texture = ExtResource("9_k31ey")
+centered = false
+offset = Vector2(-16, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Fence5" unique_id=1016764278]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_flubc")
+
+[node name="Fence6" type="StaticBody2D" parent="Props" unique_id=1400689357]
+position = Vector2(462, 99)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Fence6" unique_id=602705502]
+position = Vector2(3, -2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fence6" unique_id=309487249]
+texture = ExtResource("9_k31ey")
+centered = false
+offset = Vector2(-16, -26)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Fence6" unique_id=99910958]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_pmnio")
+
+[node name="Fern" type="Node2D" parent="Props" unique_id=1521258366]
+position = Vector2(230, 244)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern" unique_id=1675706855]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern2" type="Node2D" parent="Props" unique_id=153874340]
+position = Vector2(705, 249)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern2" unique_id=550470926]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern3" type="Node2D" parent="Props" unique_id=18419802]
+position = Vector2(576, 326)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern3" unique_id=1430946182]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern4" type="Node2D" parent="Props" unique_id=1242917424]
+position = Vector2(504, 343)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern4" unique_id=1686759441]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern5" type="Node2D" parent="Props" unique_id=1658696129]
+position = Vector2(696, 387)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern5" unique_id=1561981091]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern6" type="Node2D" parent="Props" unique_id=1565451752]
+position = Vector2(40, 462)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern6" unique_id=1650540324]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern7" type="Node2D" parent="Props" unique_id=2015502980]
+position = Vector2(462, 504)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern7" unique_id=332881584]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern8" type="Node2D" parent="Props" unique_id=1627820557]
+position = Vector2(308, 505)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern8" unique_id=631797037]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern9" type="Node2D" parent="Props" unique_id=530421175]
+position = Vector2(598, 508)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern9" unique_id=1481319556]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern10" type="Node2D" parent="Props" unique_id=807569364]
+position = Vector2(660, 516)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern10" unique_id=710013843]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern11" type="Node2D" parent="Props" unique_id=1908253071]
+position = Vector2(537, 520)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern11" unique_id=1608760195]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern12" type="Node2D" parent="Props" unique_id=1396388064]
+position = Vector2(72, 525)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern12" unique_id=1957107186]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Fern13" type="Node2D" parent="Props" unique_id=1286796226]
+position = Vector2(391, 528)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Fern13" unique_id=218311667]
+texture = ExtResource("10_ko346")
+centered = false
+offset = Vector2(-14, -20)
+
+[node name="Mushroom" type="Node2D" parent="Props" unique_id=974110482]
+position = Vector2(259, 156)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Mushroom" unique_id=1693713150]
+texture = ExtResource("11_14tr1")
+centered = false
+offset = Vector2(-10, -14)
+
+[node name="Mushroom2" type="Node2D" parent="Props" unique_id=1183163420]
+position = Vector2(269, 441)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Mushroom2" unique_id=797621236]
+texture = ExtResource("11_14tr1")
+centered = false
+offset = Vector2(-10, -14)
+
+[node name="Mushroom3" type="Node2D" parent="Props" unique_id=1644739326]
+position = Vector2(561, 486)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Mushroom3" unique_id=1576033858]
+texture = ExtResource("11_14tr1")
+centered = false
+offset = Vector2(-10, -14)
+
+[node name="Mushroom4" type="Node2D" parent="Props" unique_id=1795592036]
+position = Vector2(382, 494)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Mushroom4" unique_id=767542034]
+texture = ExtResource("11_14tr1")
+centered = false
+offset = Vector2(-10, -14)
+
+[node name="Pine0" type="StaticBody2D" parent="Props" unique_id=1372536686]
+position = Vector2(30, 86)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine0" unique_id=739689184]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine0" unique_id=730417459]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine0" unique_id=1162154081]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_qu6kq")
+
+[node name="Pine1" type="StaticBody2D" parent="Props" unique_id=601087634]
+position = Vector2(709, 429)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine1" unique_id=656912413]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine1" unique_id=1361491396]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine1" unique_id=357782282]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_fbv0k")
+
+[node name="Reeds" type="Node2D" parent="Props" unique_id=1879350729]
+position = Vector2(299, 473)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Reeds" unique_id=1450101092]
+texture = ExtResource("13_2igds")
+centered = false
+offset = Vector2(-12, -26)
+
+[node name="Reeds2" type="Node2D" parent="Props" unique_id=1189304036]
+position = Vector2(440, 480)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Reeds2" unique_id=501715181]
+texture = ExtResource("13_2igds")
+centered = false
+offset = Vector2(-12, -26)
+
+[node name="Reeds3" type="Node2D" parent="Props" unique_id=1513884044]
+position = Vector2(313, 486)
+
+[node name="Sprite" type="Sprite2D" parent="Props/Reeds3" unique_id=950965939]
+texture = ExtResource("13_2igds")
+centered = false
+offset = Vector2(-12, -26)
+
+[node name="Rock0" type="StaticBody2D" parent="Props" unique_id=1222667918]
+position = Vector2(494, 406)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock0" unique_id=109894517]
+position = Vector2(3, -2)
+scale = Vector2(0.73125, 0.73125)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock0" unique_id=941231053]
+texture = ExtResource("14_3fcnw")
+centered = false
+offset = Vector2(-13, -20)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock0" unique_id=1871039880]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_a7eup")
+
+[node name="Rock1" type="StaticBody2D" parent="Props" unique_id=2027779526]
+position = Vector2(425, 79)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock1" unique_id=1854878081]
+position = Vector2(3, -2)
+scale = Vector2(0.50625, 0.6)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock1" unique_id=105424119]
+texture = ExtResource("15_732sh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock1" unique_id=1576729102]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_pxtuw")
+
+[node name="Rock2" type="StaticBody2D" parent="Props" unique_id=1426322438]
+position = Vector2(135, 93)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock2" unique_id=694738994]
+position = Vector2(3, -2)
+scale = Vector2(0.50625, 0.6)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock2" unique_id=1623364543]
+texture = ExtResource("15_732sh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock2" unique_id=1757035648]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ujg47")
+
+[node name="Rock3" type="StaticBody2D" parent="Props" unique_id=1434377091]
+position = Vector2(257, 368)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock3" unique_id=1443977939]
+position = Vector2(3, -2)
+scale = Vector2(0.50625, 0.6)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock3" unique_id=1940032906]
+texture = ExtResource("15_732sh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock3" unique_id=120081144]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_swsk3")
+
+[node name="Rock4" type="StaticBody2D" parent="Props" unique_id=723589372]
+position = Vector2(60, 395)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock4" unique_id=523576059]
+position = Vector2(3, -2)
+scale = Vector2(0.50625, 0.6)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock4" unique_id=141314324]
+texture = ExtResource("15_732sh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock4" unique_id=879509103]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ugtkh")
+
+[node name="Rock5" type="StaticBody2D" parent="Props" unique_id=1738311633]
+position = Vector2(426, 413)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock5" unique_id=864188302]
+position = Vector2(3, -2)
+scale = Vector2(0.50625, 0.6)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock5" unique_id=1854989440]
+texture = ExtResource("15_732sh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock5" unique_id=1685734760]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ba03k")
+
+[node name="Rock6" type="StaticBody2D" parent="Props" unique_id=1299325231]
+position = Vector2(134, 505)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock6" unique_id=875596546]
+position = Vector2(3, -2)
+scale = Vector2(0.50625, 0.6)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock6" unique_id=768017734]
+texture = ExtResource("15_732sh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock6" unique_id=655788586]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_mu0pw")
+
+[node name="Rock7" type="StaticBody2D" parent="Props" unique_id=689899509]
+position = Vector2(170, 511)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock7" unique_id=1115981003]
+position = Vector2(3, -2)
+scale = Vector2(0.50625, 0.6)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock7" unique_id=451149112]
+texture = ExtResource("15_732sh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock7" unique_id=144389315]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_2702t")
+
+[node name="Rock8" type="StaticBody2D" parent="Props" unique_id=906510169]
+position = Vector2(102, 513)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Rock8" unique_id=1443323186]
+position = Vector2(3, -2)
+scale = Vector2(0.50625, 0.6)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Rock8" unique_id=489163875]
+texture = ExtResource("15_732sh")
+centered = false
+offset = Vector2(-9, -14)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Rock8" unique_id=1752758095]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_7uadc")
+
+[node name="Sign" type="StaticBody2D" parent="Props" unique_id=978307356]
+position = Vector2(449, 128)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Sign" unique_id=1553148103]
+position = Vector2(3, -2)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Sign" unique_id=900676655]
+texture = ExtResource("16_kh5ht")
+centered = false
+offset = Vector2(-16, -34)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Sign" unique_id=1072543678]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_qcifi")
+
+[node name="Stump" type="StaticBody2D" parent="Props" unique_id=339006867]
+position = Vector2(513, 505)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Stump" unique_id=127346123]
+position = Vector2(3, -2)
+scale = Vector2(0.7875, 0.7875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Stump" unique_id=2144937053]
+texture = ExtResource("17_4d28c")
+centered = false
+offset = Vector2(-14, -24)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Stump" unique_id=1180389941]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_dgp4m")
+
+[node name="ToyBoat" type="Node2D" parent="Props" unique_id=431285087]
+position = Vector2(417, 470)
+
+[node name="Sprite" type="Sprite2D" parent="Props/ToyBoat" unique_id=1001266420]
+texture = ExtResource("18_7vrmy")
+centered = false
+offset = Vector2(-17, -20)
+
+[node name="Tree0" type="StaticBody2D" parent="Props" unique_id=140275949]
+position = Vector2(704, 136)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree0" unique_id=60821568]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree0" unique_id=1039811101]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree0" unique_id=1345671838]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_qs5du")
+
+[node name="Tree1" type="StaticBody2D" parent="Props" unique_id=1776045847]
+position = Vector2(81, 320)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree1" unique_id=1479751865]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree1" unique_id=2120622511]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree1" unique_id=1591235854]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_wu7mu")
+
+[node name="Tree2" type="StaticBody2D" parent="Props" unique_id=146182919]
+position = Vector2(296, 201)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree2" unique_id=1641819346]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree2" unique_id=1785259077]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree2" unique_id=1435814027]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_t266k")
+
+[node name="Tree3" type="StaticBody2D" parent="Props" unique_id=1436598214]
+position = Vector2(670, 345)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree3" unique_id=1022885497]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree3" unique_id=138830701]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree3" unique_id=425631044]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_je247")
+
+[node name="TreeDead" type="StaticBody2D" parent="Props" unique_id=174205795]
+position = Vector2(510, 169)
+
+[node name="Shadow" type="Sprite2D" parent="Props/TreeDead" unique_id=1633700221]
+position = Vector2(3, -2)
+scale = Vector2(1.575, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/TreeDead" unique_id=873197497]
+texture = ExtResource("22_knf4c")
+centered = false
+offset = Vector2(-28, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/TreeDead" unique_id=460565615]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rtahs")
+
+[node name="Well" type="StaticBody2D" parent="Props" unique_id=1948542955]
+position = Vector2(270, 233)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Well" unique_id=782992693]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Well" unique_id=1751419888]
+texture = ExtResource("23_65smi")
+centered = false
+offset = Vector2(-22, -54)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Well" unique_id=712857775]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_al2d6")
+
+[node name="Pine2" type="StaticBody2D" parent="Props" unique_id=1494625282]
+position = Vector2(6, 27)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine2" unique_id=721415825]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine2" unique_id=655889028]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine2" unique_id=682239683]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_s0orp")
+
+[node name="Pine3" type="StaticBody2D" parent="Props" unique_id=206401594]
+position = Vector2(19, 44)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine3" unique_id=1025432528]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine3" unique_id=457748723]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine3" unique_id=1738090092]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_guwtw")
+
+[node name="Tree4" type="StaticBody2D" parent="Props" unique_id=1529882869]
+position = Vector2(9, 584)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree4" unique_id=1598926671]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree4" unique_id=1780273771]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree4" unique_id=2034584525]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_bpxah")
+
+[node name="Pine4" type="StaticBody2D" parent="Props" unique_id=1061341893]
+position = Vector2(23, 604)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine4" unique_id=711066905]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine4" unique_id=1181316035]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine4" unique_id=1618292344]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_xprxo")
+
+[node name="Tree5" type="StaticBody2D" parent="Props" unique_id=205179191]
+position = Vector2(42, 20)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree5" unique_id=665777955]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree5" unique_id=207157342]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree5" unique_id=686516178]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_mnxco")
+
+[node name="Tree6" type="StaticBody2D" parent="Props" unique_id=848748494]
+position = Vector2(55, 40)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree6" unique_id=1937527559]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree6" unique_id=1864798856]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree6" unique_id=1840715055]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ue5nk")
+
+[node name="Tree7" type="StaticBody2D" parent="Props" unique_id=1931838713]
+position = Vector2(38, 587)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree7" unique_id=1232207787]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree7" unique_id=1831228403]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree7" unique_id=438542108]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_igjs8")
+
+[node name="Tree8" type="StaticBody2D" parent="Props" unique_id=190030190]
+position = Vector2(52, 606)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree8" unique_id=2076155544]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree8" unique_id=1981591128]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree8" unique_id=762319478]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_weoqx")
+
+[node name="Tree9" type="StaticBody2D" parent="Props" unique_id=1298009068]
+position = Vector2(71, 24)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree9" unique_id=585837870]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree9" unique_id=988108211]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree9" unique_id=215380182]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_f7f3n")
+
+[node name="Tree10" type="StaticBody2D" parent="Props" unique_id=753857065]
+position = Vector2(78, 42)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree10" unique_id=1453946168]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree10" unique_id=586672860]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree10" unique_id=472471811]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_u6phr")
+
+[node name="Tree11" type="StaticBody2D" parent="Props" unique_id=719854759]
+position = Vector2(71, 585)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree11" unique_id=1661929615]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree11" unique_id=1482044406]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree11" unique_id=1135388734]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_kj5ff")
+
+[node name="Tree12" type="StaticBody2D" parent="Props" unique_id=803718918]
+position = Vector2(82, 601)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree12" unique_id=671431391]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree12" unique_id=791523847]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree12" unique_id=1739526548]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_cc8mm")
+
+[node name="Pine5" type="StaticBody2D" parent="Props" unique_id=718211418]
+position = Vector2(101, 27)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine5" unique_id=1417317012]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine5" unique_id=315439265]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine5" unique_id=1127134827]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_chav6")
+
+[node name="Tree13" type="StaticBody2D" parent="Props" unique_id=2025466727]
+position = Vector2(114, 38)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree13" unique_id=1661040494]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree13" unique_id=1577534629]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree13" unique_id=176267940]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_26elm")
+
+[node name="Pine6" type="StaticBody2D" parent="Props" unique_id=412670284]
+position = Vector2(95, 584)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine6" unique_id=1453766550]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine6" unique_id=365475969]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine6" unique_id=1523453018]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_uwtc6")
+
+[node name="Pine7" type="StaticBody2D" parent="Props" unique_id=1743016909]
+position = Vector2(114, 608)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine7" unique_id=1055061301]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine7" unique_id=1877194666]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine7" unique_id=1850644110]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_jci5v")
+
+[node name="Pine8" type="StaticBody2D" parent="Props" unique_id=1186364709]
+position = Vector2(125, 21)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine8" unique_id=1785870164]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine8" unique_id=62469745]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine8" unique_id=1453832150]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_fdkyi")
+
+[node name="Tree14" type="StaticBody2D" parent="Props" unique_id=929133777]
+position = Vector2(146, 42)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree14" unique_id=1533218785]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree14" unique_id=1090181836]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree14" unique_id=1882282095]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_lcaja")
+
+[node name="Pine9" type="StaticBody2D" parent="Props" unique_id=1137910843]
+position = Vector2(132, 585)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine9" unique_id=678917319]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine9" unique_id=117925890]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine9" unique_id=1553929661]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_w53gc")
+
+[node name="Tree15" type="StaticBody2D" parent="Props" unique_id=1474760865]
+position = Vector2(142, 604)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree15" unique_id=327860204]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree15" unique_id=641292729]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree15" unique_id=367361195]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_vjvhb")
+
+[node name="Tree16" type="StaticBody2D" parent="Props" unique_id=1007565332]
+position = Vector2(155, 28)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree16" unique_id=1419393755]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree16" unique_id=1131108239]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree16" unique_id=908356727]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_2b2wc")
+
+[node name="Pine10" type="StaticBody2D" parent="Props" unique_id=1732608079]
+position = Vector2(174, 40)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine10" unique_id=1689345420]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine10" unique_id=41236418]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine10" unique_id=1336591053]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_8ivvk")
+
+[node name="Pine11" type="StaticBody2D" parent="Props" unique_id=396499694]
+position = Vector2(156, 585)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine11" unique_id=1922779153]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine11" unique_id=133134032]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine11" unique_id=1948472000]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_h0q7v")
+
+[node name="Tree17" type="StaticBody2D" parent="Props" unique_id=691821122]
+position = Vector2(169, 600)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree17" unique_id=334987741]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree17" unique_id=36519990]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree17" unique_id=960098582]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_db4uu")
+
+[node name="Tree18" type="StaticBody2D" parent="Props" unique_id=2008167650]
+position = Vector2(185, 22)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree18" unique_id=2014328650]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree18" unique_id=979303027]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree18" unique_id=631660109]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_apptm")
+
+[node name="Pine12" type="StaticBody2D" parent="Props" unique_id=1757470198]
+position = Vector2(202, 41)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine12" unique_id=558270369]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine12" unique_id=1051127182]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine12" unique_id=1382317536]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_va4dy")
+
+[node name="Tree19" type="StaticBody2D" parent="Props" unique_id=545034962]
+position = Vector2(185, 585)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree19" unique_id=1578402979]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree19" unique_id=1571224234]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree19" unique_id=2113358442]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_uhud0")
+
+[node name="Pine13" type="StaticBody2D" parent="Props" unique_id=1160284931]
+position = Vector2(204, 608)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine13" unique_id=143907431]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine13" unique_id=1542240551]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine13" unique_id=508614220]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_f60ma")
+
+[node name="Pine14" type="StaticBody2D" parent="Props" unique_id=1901889136]
+position = Vector2(214, 22)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine14" unique_id=286148662]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine14" unique_id=2022015764]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine14" unique_id=520080677]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_h6bl5")
+
+[node name="Tree20" type="StaticBody2D" parent="Props" unique_id=1012346216]
+position = Vector2(232, 40)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree20" unique_id=955497658]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree20" unique_id=1509775031]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree20" unique_id=708666354]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_58g61")
+
+[node name="Tree21" type="StaticBody2D" parent="Props" unique_id=1040864760]
+position = Vector2(218, 591)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree21" unique_id=297825717]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree21" unique_id=1472609437]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree21" unique_id=67948755]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_tw2gu")
+
+[node name="Tree22" type="StaticBody2D" parent="Props" unique_id=676241032]
+position = Vector2(233, 601)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree22" unique_id=810675881]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree22" unique_id=1806251355]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree22" unique_id=1612864713]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_vvq1j")
+
+[node name="Tree23" type="StaticBody2D" parent="Props" unique_id=2000784252]
+position = Vector2(245, 21)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree23" unique_id=969692806]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree23" unique_id=15640831]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree23" unique_id=166584686]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_j0c17")
+
+[node name="Tree24" type="StaticBody2D" parent="Props" unique_id=1590105494]
+position = Vector2(266, 45)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree24" unique_id=651772812]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree24" unique_id=187581236]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree24" unique_id=2014049868]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_xxk7h")
+
+[node name="Tree25" type="StaticBody2D" parent="Props" unique_id=2031217202]
+position = Vector2(245, 590)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree25" unique_id=1156067764]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree25" unique_id=1818274670]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree25" unique_id=367814044]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_jrwqy")
+
+[node name="Tree26" type="StaticBody2D" parent="Props" unique_id=1029192053]
+position = Vector2(259, 605)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree26" unique_id=1592621104]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree26" unique_id=356368168]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree26" unique_id=1167588393]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ejp8w")
+
+[node name="Pine15" type="StaticBody2D" parent="Props" unique_id=259770331]
+position = Vector2(274, 28)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine15" unique_id=1432734186]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine15" unique_id=1081146155]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine15" unique_id=535063238]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_riwba")
+
+[node name="Pine16" type="StaticBody2D" parent="Props" unique_id=839484834]
+position = Vector2(288, 39)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine16" unique_id=631207024]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine16" unique_id=521726945]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine16" unique_id=1762375021]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ft712")
+
+[node name="Tree27" type="StaticBody2D" parent="Props" unique_id=1224378049]
+position = Vector2(281, 589)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree27" unique_id=293899629]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree27" unique_id=1066382261]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree27" unique_id=1365208435]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_itsyd")
+
+[node name="Tree28" type="StaticBody2D" parent="Props" unique_id=1657834561]
+position = Vector2(297, 606)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree28" unique_id=634850779]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree28" unique_id=1731436460]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree28" unique_id=998486348]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_warnu")
+
+[node name="Pine17" type="StaticBody2D" parent="Props" unique_id=503138652]
+position = Vector2(306, 20)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine17" unique_id=1501525977]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine17" unique_id=1718962798]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine17" unique_id=785463599]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_hpeqh")
+
+[node name="Tree29" type="StaticBody2D" parent="Props" unique_id=168136802]
+position = Vector2(318, 46)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree29" unique_id=2025907059]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree29" unique_id=472646590]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree29" unique_id=1543118077]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_d8hfa")
+
+[node name="Tree30" type="StaticBody2D" parent="Props" unique_id=1795963067]
+position = Vector2(306, 586)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree30" unique_id=1460370182]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree30" unique_id=1863680972]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree30" unique_id=1212306987]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ew6df")
+
+[node name="Tree31" type="StaticBody2D" parent="Props" unique_id=101394624]
+position = Vector2(325, 605)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree31" unique_id=761914981]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree31" unique_id=1681569809]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree31" unique_id=30742051]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_fmlce")
+
+[node name="Tree32" type="StaticBody2D" parent="Props" unique_id=319925583]
+position = Vector2(334, 592)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree32" unique_id=1332820585]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree32" unique_id=1251973861]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree32" unique_id=1083659184]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_w6nie")
+
+[node name="Pine18" type="StaticBody2D" parent="Props" unique_id=1845739821]
+position = Vector2(351, 603)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine18" unique_id=230900334]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine18" unique_id=753406332]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine18" unique_id=1827958082]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_jrw6m")
+
+[node name="Tree33" type="StaticBody2D" parent="Props" unique_id=1401237148]
+position = Vector2(370, 588)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree33" unique_id=204594383]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree33" unique_id=1471950575]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree33" unique_id=1234452599]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ayp6c")
+
+[node name="Tree34" type="StaticBody2D" parent="Props" unique_id=853041296]
+position = Vector2(387, 608)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree34" unique_id=1833410167]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree34" unique_id=1009865815]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree34" unique_id=1186016008]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ws4bu")
+
+[node name="Tree35" type="StaticBody2D" parent="Props" unique_id=910041827]
+position = Vector2(401, 588)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree35" unique_id=2029554648]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree35" unique_id=208112204]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree35" unique_id=1599086650]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_kwrrr")
+
+[node name="Tree36" type="StaticBody2D" parent="Props" unique_id=836561786]
+position = Vector2(410, 603)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree36" unique_id=825957020]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree36" unique_id=2066913344]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree36" unique_id=1355188820]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_kcqjj")
+
+[node name="Tree37" type="StaticBody2D" parent="Props" unique_id=1067941128]
+position = Vector2(427, 587)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree37" unique_id=652355659]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree37" unique_id=1477161254]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree37" unique_id=290223306]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_tilqe")
+
+[node name="Pine19" type="StaticBody2D" parent="Props" unique_id=1404914321]
+position = Vector2(442, 606)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine19" unique_id=336845162]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine19" unique_id=1533791723]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine19" unique_id=568645169]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_jodef")
+
+[node name="Pine20" type="StaticBody2D" parent="Props" unique_id=1845395793]
+position = Vector2(458, 28)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine20" unique_id=2002667261]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine20" unique_id=1265688550]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine20" unique_id=2065077999]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rloue")
+
+[node name="Tree38" type="StaticBody2D" parent="Props" unique_id=112999760]
+position = Vector2(469, 41)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree38" unique_id=507816824]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree38" unique_id=1139554847]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree38" unique_id=1184965159]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_5fcxd")
+
+[node name="Pine21" type="StaticBody2D" parent="Props" unique_id=286557977]
+position = Vector2(456, 585)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine21" unique_id=1264925525]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine21" unique_id=63321244]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine21" unique_id=819971701]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_5glfc")
+
+[node name="Tree39" type="StaticBody2D" parent="Props" unique_id=681599507]
+position = Vector2(471, 606)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree39" unique_id=375072293]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree39" unique_id=2124350222]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree39" unique_id=961764804]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_qylij")
+
+[node name="Pine22" type="StaticBody2D" parent="Props" unique_id=1923048074]
+position = Vector2(490, 21)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine22" unique_id=1567577281]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine22" unique_id=348819820]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine22" unique_id=611315444]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_qr8mq")
+
+[node name="Pine23" type="StaticBody2D" parent="Props" unique_id=1095968720]
+position = Vector2(500, 46)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine23" unique_id=1624384067]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine23" unique_id=1097623924]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine23" unique_id=1718908924]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_gsvjs")
+
+[node name="Pine24" type="StaticBody2D" parent="Props" unique_id=781264987]
+position = Vector2(490, 586)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine24" unique_id=128425976]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine24" unique_id=337491431]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine24" unique_id=499199972]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_2kvpf")
+
+[node name="Pine25" type="StaticBody2D" parent="Props" unique_id=2044508227]
+position = Vector2(501, 605)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine25" unique_id=1378966120]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine25" unique_id=233533913]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine25" unique_id=1991755385]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ygigu")
+
+[node name="Tree40" type="StaticBody2D" parent="Props" unique_id=2087297309]
+position = Vector2(519, 22)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree40" unique_id=1341546533]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree40" unique_id=1839671044]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree40" unique_id=1059944102]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_wfkdd")
+
+[node name="Pine26" type="StaticBody2D" parent="Props" unique_id=1280541011]
+position = Vector2(531, 38)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine26" unique_id=1201866991]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine26" unique_id=723662677]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine26" unique_id=903027433]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_wgsud")
+
+[node name="Pine27" type="StaticBody2D" parent="Props" unique_id=196132715]
+position = Vector2(514, 584)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine27" unique_id=1616542118]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine27" unique_id=1359967162]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine27" unique_id=1424376807]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_7q53p")
+
+[node name="Tree41" type="StaticBody2D" parent="Props" unique_id=791237233]
+position = Vector2(537, 604)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree41" unique_id=1545729406]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree41" unique_id=1048735045]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree41" unique_id=1458306897]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_003fj")
+
+[node name="Pine28" type="StaticBody2D" parent="Props" unique_id=331342373]
+position = Vector2(552, 22)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine28" unique_id=413117966]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine28" unique_id=976597906]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine28" unique_id=326553914]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_pfyc5")
+
+[node name="Pine29" type="StaticBody2D" parent="Props" unique_id=1852484460]
+position = Vector2(561, 41)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine29" unique_id=882319377]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine29" unique_id=2044823707]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine29" unique_id=1109542802]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_mppwv")
+
+[node name="Pine30" type="StaticBody2D" parent="Props" unique_id=454823097]
+position = Vector2(544, 587)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine30" unique_id=509579083]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine30" unique_id=585638159]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine30" unique_id=796623298]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_m4p3i")
+
+[node name="Pine31" type="StaticBody2D" parent="Props" unique_id=2054961975]
+position = Vector2(560, 603)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine31" unique_id=766026745]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine31" unique_id=582284341]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine31" unique_id=938429930]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_2vil5")
+
+[node name="Tree42" type="StaticBody2D" parent="Props" unique_id=1560442031]
+position = Vector2(574, 25)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree42" unique_id=2025306956]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree42" unique_id=242446751]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree42" unique_id=724313323]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_diwpv")
+
+[node name="Tree43" type="StaticBody2D" parent="Props" unique_id=2077941991]
+position = Vector2(596, 42)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree43" unique_id=1966177996]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree43" unique_id=19657880]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree43" unique_id=1346127566]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rn65i")
+
+[node name="Pine32" type="StaticBody2D" parent="Props" unique_id=1851567048]
+position = Vector2(581, 584)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine32" unique_id=2130115632]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine32" unique_id=764430920]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine32" unique_id=1978757718]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ql05o")
+
+[node name="Tree44" type="StaticBody2D" parent="Props" unique_id=1257481435]
+position = Vector2(594, 601)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree44" unique_id=181395793]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree44" unique_id=1530637636]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree44" unique_id=885516462]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_iidhi")
+
+[node name="Tree45" type="StaticBody2D" parent="Props" unique_id=553465703]
+position = Vector2(609, 23)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree45" unique_id=142302154]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree45" unique_id=181101861]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree45" unique_id=1594762839]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_op7a7")
+
+[node name="Tree46" type="StaticBody2D" parent="Props" unique_id=933704146]
+position = Vector2(619, 40)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree46" unique_id=439852486]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree46" unique_id=1885113723]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree46" unique_id=870437483]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_44iip")
+
+[node name="Tree47" type="StaticBody2D" parent="Props" unique_id=22367963]
+position = Vector2(609, 588)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree47" unique_id=1264396329]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree47" unique_id=434407352]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree47" unique_id=1441841530]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_doqx5")
+
+[node name="Tree48" type="StaticBody2D" parent="Props" unique_id=811451449]
+position = Vector2(627, 605)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree48" unique_id=328347876]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree48" unique_id=223392091]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree48" unique_id=949372376]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ebhoc")
+
+[node name="Tree49" type="StaticBody2D" parent="Props" unique_id=943177201]
+position = Vector2(637, 25)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree49" unique_id=743630271]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree49" unique_id=51148698]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree49" unique_id=786835409]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_bc61u")
+
+[node name="Pine33" type="StaticBody2D" parent="Props" unique_id=1244430786]
+position = Vector2(656, 44)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine33" unique_id=1452289753]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine33" unique_id=656109508]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine33" unique_id=730972773]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rbjg7")
+
+[node name="Tree50" type="StaticBody2D" parent="Props" unique_id=504533040]
+position = Vector2(635, 586)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree50" unique_id=1199370109]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree50" unique_id=1854732915]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree50" unique_id=1427758638]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_r8aq8")
+
+[node name="Pine34" type="StaticBody2D" parent="Props" unique_id=952109723]
+position = Vector2(655, 608)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine34" unique_id=1887103048]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine34" unique_id=782594671]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine34" unique_id=1035839611]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_cbarw")
+
+[node name="Tree51" type="StaticBody2D" parent="Props" unique_id=2071754516]
+position = Vector2(665, 28)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree51" unique_id=1589166560]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree51" unique_id=1236213562]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree51" unique_id=1016851640]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_3ca47")
+
+[node name="Tree52" type="StaticBody2D" parent="Props" unique_id=1989081974]
+position = Vector2(684, 45)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree52" unique_id=1041285328]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree52" unique_id=707070058]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree52" unique_id=1675797714]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_b2qvk")
+
+[node name="Pine35" type="StaticBody2D" parent="Props" unique_id=1671975052]
+position = Vector2(664, 590)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine35" unique_id=850995545]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine35" unique_id=1760843554]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine35" unique_id=191594989]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_44bpf")
+
+[node name="Tree53" type="StaticBody2D" parent="Props" unique_id=704728383]
+position = Vector2(683, 607)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree53" unique_id=2036429088]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree53" unique_id=1044857271]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree53" unique_id=630584159]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_172il")
+
+[node name="Tree54" type="StaticBody2D" parent="Props" unique_id=1424556453]
+position = Vector2(696, 28)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree54" unique_id=1494132298]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree54" unique_id=36069788]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree54" unique_id=1039012153]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_2ne6i")
+
+[node name="Tree55" type="StaticBody2D" parent="Props" unique_id=1091658572]
+position = Vector2(714, 38)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree55" unique_id=1685462093]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree55" unique_id=1203642433]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree55" unique_id=547893337]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_pqwwg")
+
+[node name="Tree56" type="StaticBody2D" parent="Props" unique_id=1078312594]
+position = Vector2(698, 586)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree56" unique_id=754977239]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree56" unique_id=1821193814]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree56" unique_id=1078399742]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rwh80")
+
+[node name="Tree57" type="StaticBody2D" parent="Props" unique_id=804017390]
+position = Vector2(713, 600)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree57" unique_id=2127496493]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree57" unique_id=166214221]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree57" unique_id=450089286]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_v2bwu")
+
+[node name="Pine36" type="StaticBody2D" parent="Props" unique_id=1350876654]
+position = Vector2(724, 23)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine36" unique_id=669016149]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine36" unique_id=2076073666]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine36" unique_id=352908781]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_8qyax")
+
+[node name="Pine37" type="StaticBody2D" parent="Props" unique_id=589309515]
+position = Vector2(738, 43)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine37" unique_id=543170580]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine37" unique_id=717015582]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine37" unique_id=344993960]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ilpft")
+
+[node name="Pine38" type="StaticBody2D" parent="Props" unique_id=1123017545]
+position = Vector2(729, 587)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine38" unique_id=745273717]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine38" unique_id=841673611]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine38" unique_id=1203457807]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_hfakb")
+
+[node name="Tree58" type="StaticBody2D" parent="Props" unique_id=1656448034]
+position = Vector2(740, 603)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree58" unique_id=67361133]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree58" unique_id=1405150872]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree58" unique_id=492335843]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_vo8ba")
+
+[node name="Tree59" type="StaticBody2D" parent="Props" unique_id=378414152]
+position = Vector2(3, 71)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree59" unique_id=2123646360]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree59" unique_id=190565649]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree59" unique_id=278640371]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_l47sc")
+
+[node name="Tree60" type="StaticBody2D" parent="Props" unique_id=1223421128]
+position = Vector2(16, 85)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree60" unique_id=2099230409]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree60" unique_id=1310524762]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree60" unique_id=1869152183]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_uuxfi")
+
+[node name="Pine39" type="StaticBody2D" parent="Props" unique_id=1287831037]
+position = Vector2(738, 71)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine39" unique_id=1747202163]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine39" unique_id=1336113990]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine39" unique_id=1956927297]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_a48nc")
+
+[node name="Pine40" type="StaticBody2D" parent="Props" unique_id=295568347]
+position = Vector2(715, 83)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine40" unique_id=1479956096]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine40" unique_id=826298989]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine40" unique_id=681024926]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_loxeu")
+
+[node name="Pine41" type="StaticBody2D" parent="Props" unique_id=1394951260]
+position = Vector2(2, 104)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine41" unique_id=327872145]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine41" unique_id=318330609]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine41" unique_id=911978342]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_4tjpl")
+
+[node name="Tree61" type="StaticBody2D" parent="Props" unique_id=1954279796]
+position = Vector2(18, 116)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree61" unique_id=1528773293]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree61" unique_id=1204108099]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree61" unique_id=1046648221]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_qus4r")
+
+[node name="Tree62" type="StaticBody2D" parent="Props" unique_id=171451339]
+position = Vector2(735, 105)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree62" unique_id=640312212]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree62" unique_id=395009469]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree62" unique_id=946493408]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_y4ud5")
+
+[node name="Tree63" type="StaticBody2D" parent="Props" unique_id=602383651]
+position = Vector2(714, 122)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree63" unique_id=15403248]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree63" unique_id=199470076]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree63" unique_id=597679289]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_aaahv")
+
+[node name="Tree64" type="StaticBody2D" parent="Props" unique_id=183833192]
+position = Vector2(0, 142)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree64" unique_id=2100207879]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree64" unique_id=1448444073]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree64" unique_id=1204940306]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_dpktc")
+
+[node name="Tree65" type="StaticBody2D" parent="Props" unique_id=153319229]
+position = Vector2(17, 156)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree65" unique_id=1105534371]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree65" unique_id=417813978]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree65" unique_id=1908153875]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_i6ywa")
+
+[node name="Tree66" type="StaticBody2D" parent="Props" unique_id=1460280152]
+position = Vector2(736, 139)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree66" unique_id=2143188795]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree66" unique_id=43819000]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree66" unique_id=106139697]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ee23n")
+
+[node name="Pine42" type="StaticBody2D" parent="Props" unique_id=1906924270]
+position = Vector2(721, 153)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine42" unique_id=266135575]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine42" unique_id=1776846957]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine42" unique_id=1570371184]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_kntsr")
+
+[node name="Tree67" type="StaticBody2D" parent="Props" unique_id=1596456478]
+position = Vector2(-2, 172)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree67" unique_id=404337885]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree67" unique_id=1209572820]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree67" unique_id=523888207]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_mhtdh")
+
+[node name="Tree68" type="StaticBody2D" parent="Props" unique_id=523604822]
+position = Vector2(22, 188)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree68" unique_id=1234572317]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree68" unique_id=1029260690]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree68" unique_id=1554949128]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_mctu6")
+
+[node name="Tree69" type="StaticBody2D" parent="Props" unique_id=677873072]
+position = Vector2(737, 169)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree69" unique_id=2012855349]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree69" unique_id=234837318]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree69" unique_id=1037342716]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ghsnt")
+
+[node name="Pine43" type="StaticBody2D" parent="Props" unique_id=328629087]
+position = Vector2(722, 185)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine43" unique_id=1746702969]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine43" unique_id=1997805438]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine43" unique_id=1035945931]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_fefqa")
+
+[node name="Pine44" type="StaticBody2D" parent="Props" unique_id=1889825934]
+position = Vector2(4, 207)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine44" unique_id=2017714697]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine44" unique_id=1236069844]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine44" unique_id=1987103391]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_4ntm2")
+
+[node name="Tree70" type="StaticBody2D" parent="Props" unique_id=1646932383]
+position = Vector2(21, 223)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree70" unique_id=434379397]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree70" unique_id=449430850]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree70" unique_id=816955797]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ss20r")
+
+[node name="Pine45" type="StaticBody2D" parent="Props" unique_id=1306203679]
+position = Vector2(736, 209)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine45" unique_id=2124845651]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine45" unique_id=1210242706]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine45" unique_id=951795974]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_7ehau")
+
+[node name="Tree71" type="StaticBody2D" parent="Props" unique_id=557074799]
+position = Vector2(722, 226)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree71" unique_id=1717804083]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree71" unique_id=1079171587]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree71" unique_id=1708244918]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rasyx")
+
+[node name="Tree72" type="StaticBody2D" parent="Props" unique_id=1933532076]
+position = Vector2(1, 237)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree72" unique_id=1601171342]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree72" unique_id=1030135099]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree72" unique_id=1602545289]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_sxw37")
+
+[node name="Pine46" type="StaticBody2D" parent="Props" unique_id=1500624540]
+position = Vector2(17, 257)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine46" unique_id=215017110]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine46" unique_id=1174939455]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine46" unique_id=881467565]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_xylca")
+
+[node name="Pine47" type="StaticBody2D" parent="Props" unique_id=119798452]
+position = Vector2(735, 242)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine47" unique_id=1891360840]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine47" unique_id=414246176]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine47" unique_id=38261897]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_7bc1s")
+
+[node name="Pine48" type="StaticBody2D" parent="Props" unique_id=1241752096]
+position = Vector2(722, 260)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine48" unique_id=1766343018]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine48" unique_id=589202806]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine48" unique_id=2025091265]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_oogh1")
+
+[node name="Tree73" type="StaticBody2D" parent="Props" unique_id=1681610236]
+position = Vector2(3, 278)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree73" unique_id=2130093581]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree73" unique_id=620115096]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree73" unique_id=169210965]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_8qvyv")
+
+[node name="Pine49" type="StaticBody2D" parent="Props" unique_id=754783011]
+position = Vector2(18, 291)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine49" unique_id=26760630]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine49" unique_id=2031820700]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine49" unique_id=1076242972]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_vmqmf")
+
+[node name="Pine50" type="StaticBody2D" parent="Props" unique_id=253714926]
+position = Vector2(738, 273)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine50" unique_id=1917111377]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine50" unique_id=1824402841]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine50" unique_id=302487405]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_c54eh")
+
+[node name="Tree74" type="StaticBody2D" parent="Props" unique_id=11908431]
+position = Vector2(716, 289)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree74" unique_id=283461048]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree74" unique_id=675275172]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree74" unique_id=1833100153]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ui04e")
+
+[node name="Tree75" type="StaticBody2D" parent="Props" unique_id=2047817980]
+position = Vector2(-2, 306)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree75" unique_id=762619722]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree75" unique_id=2111920413]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree75" unique_id=581078739]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_45nb3")
+
+[node name="Pine51" type="StaticBody2D" parent="Props" unique_id=975466880]
+position = Vector2(19, 320)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine51" unique_id=3372351]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine51" unique_id=596449811]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine51" unique_id=1847508439]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_osapd")
+
+[node name="Tree76" type="StaticBody2D" parent="Props" unique_id=1912024667]
+position = Vector2(736, 312)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree76" unique_id=1864585943]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree76" unique_id=821696404]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree76" unique_id=1380526835]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_fh88f")
+
+[node name="Tree77" type="StaticBody2D" parent="Props" unique_id=1416768894]
+position = Vector2(718, 326)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree77" unique_id=1212903651]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree77" unique_id=280175127]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree77" unique_id=151762254]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_wyy4c")
+
+[node name="Tree78" type="StaticBody2D" parent="Props" unique_id=186564517]
+position = Vector2(3, 341)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree78" unique_id=2090389990]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree78" unique_id=2020284092]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree78" unique_id=1923177346]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_fwtjr")
+
+[node name="Tree79" type="StaticBody2D" parent="Props" unique_id=543958930]
+position = Vector2(16, 358)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree79" unique_id=1135085595]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree79" unique_id=781611903]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree79" unique_id=98626807]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_iicpp")
+
+[node name="Pine52" type="StaticBody2D" parent="Props" unique_id=549165364]
+position = Vector2(738, 338)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine52" unique_id=2031107691]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine52" unique_id=1272022086]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine52" unique_id=1483965370]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_toa8b")
+
+[node name="Tree80" type="StaticBody2D" parent="Props" unique_id=214326310]
+position = Vector2(716, 356)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree80" unique_id=461541139]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree80" unique_id=1491997466]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree80" unique_id=20620762]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_34bif")
+
+[node name="Pine53" type="StaticBody2D" parent="Props" unique_id=66611374]
+position = Vector2(1, 373)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine53" unique_id=794536591]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine53" unique_id=686420580]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine53" unique_id=890583584]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_repoo")
+
+[node name="Tree81" type="StaticBody2D" parent="Props" unique_id=1184086076]
+position = Vector2(17, 396)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree81" unique_id=844661559]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree81" unique_id=590292915]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree81" unique_id=2109423113]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_sak0k")
+
+[node name="Tree82" type="StaticBody2D" parent="Props" unique_id=255070649]
+position = Vector2(730, 377)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree82" unique_id=2105121936]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree82" unique_id=155239475]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree82" unique_id=1354980622]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_odcm2")
+
+[node name="Tree83" type="StaticBody2D" parent="Props" unique_id=1216080768]
+position = Vector2(720, 394)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree83" unique_id=1974360621]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree83" unique_id=941647957]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree83" unique_id=770008259]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_lnikq")
+
+[node name="Tree84" type="StaticBody2D" parent="Props" unique_id=1611532549]
+position = Vector2(4, 410)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree84" unique_id=1645871898]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree84" unique_id=818221326]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree84" unique_id=1351069191]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_vmd80")
+
+[node name="Pine54" type="StaticBody2D" parent="Props" unique_id=423346517]
+position = Vector2(17, 424)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine54" unique_id=155805418]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine54" unique_id=431323308]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine54" unique_id=1670560432]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_epxqb")
+
+[node name="Pine55" type="StaticBody2D" parent="Props" unique_id=1739639444]
+position = Vector2(737, 412)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine55" unique_id=1543180382]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine55" unique_id=1721590470]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine55" unique_id=193883204]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_mddos")
+
+[node name="Pine56" type="StaticBody2D" parent="Props" unique_id=275362122]
+position = Vector2(719, 424)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine56" unique_id=445717756]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine56" unique_id=2093803199]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine56" unique_id=1110083009]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_klart")
+
+[node name="Pine57" type="StaticBody2D" parent="Props" unique_id=98397090]
+position = Vector2(-1, 442)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine57" unique_id=887548544]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine57" unique_id=33552618]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine57" unique_id=1987288866]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_6tn1s")
+
+[node name="Pine58" type="StaticBody2D" parent="Props" unique_id=1119326708]
+position = Vector2(20, 463)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine58" unique_id=23102803]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine58" unique_id=1780830479]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine58" unique_id=897723703]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_axjgs")
+
+[node name="Tree85" type="StaticBody2D" parent="Props" unique_id=1005554003]
+position = Vector2(738, 441)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree85" unique_id=4646721]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree85" unique_id=1040447857]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree85" unique_id=887446525]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_hklad")
+
+[node name="Tree86" type="StaticBody2D" parent="Props" unique_id=1424486265]
+position = Vector2(715, 462)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree86" unique_id=955366154]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree86" unique_id=1834463017]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree86" unique_id=739652925]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_2y0y7")
+
+[node name="Tree87" type="StaticBody2D" parent="Props" unique_id=323698934]
+position = Vector2(4, 475)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree87" unique_id=1809925352]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree87" unique_id=280398648]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree87" unique_id=251394810]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_xfgoe")
+
+[node name="Tree88" type="StaticBody2D" parent="Props" unique_id=311935674]
+position = Vector2(20, 494)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree88" unique_id=1689855495]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree88" unique_id=703417112]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree88" unique_id=1428156297]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_8buc6")
+
+[node name="Pine59" type="StaticBody2D" parent="Props" unique_id=1453896508]
+position = Vector2(734, 475)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine59" unique_id=1295919735]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine59" unique_id=1625787408]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine59" unique_id=1757288077]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_i56iw")
+
+[node name="Pine60" type="StaticBody2D" parent="Props" unique_id=1231196935]
+position = Vector2(716, 494)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine60" unique_id=784277164]
+position = Vector2(3, -2)
+scale = Vector2(1.2375, 1.2375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine60" unique_id=943342094]
+texture = ExtResource("12_drwsm")
+centered = false
+offset = Vector2(-22, -84)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine60" unique_id=309389584]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_oj2wr")
+
+[node name="Tree89" type="StaticBody2D" parent="Props" unique_id=36942373]
+position = Vector2(-1, 514)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree89" unique_id=735564959]
+position = Vector2(3, -2)
+scale = Vector2(1.6875, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree89" unique_id=1541476967]
+texture = ExtResource("20_nmaam")
+centered = false
+offset = Vector2(-30, -72)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree89" unique_id=1484147603]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_8jy0b")
+
+[node name="Pine61" type="StaticBody2D" parent="Props" unique_id=952026567]
+position = Vector2(22, 532)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine61" unique_id=622116990]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine61" unique_id=764477942]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine61" unique_id=1723212617]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ywfcx")
+
+[node name="Tree90" type="StaticBody2D" parent="Props" unique_id=1844374102]
+position = Vector2(735, 509)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree90" unique_id=1516119392]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree90" unique_id=747985133]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree90" unique_id=758458839]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_0t0np")
+
+[node name="Tree91" type="StaticBody2D" parent="Props" unique_id=404106618]
+position = Vector2(719, 530)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree91" unique_id=1415979043]
+position = Vector2(3, -2)
+scale = Vector2(1.74375, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree91" unique_id=898780798]
+texture = ExtResource("21_tnmce")
+centered = false
+offset = Vector2(-31, -82)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree91" unique_id=561027068]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_mercd")
+
+[node name="Pine62" type="StaticBody2D" parent="Props" unique_id=245259498]
+position = Vector2(5, 546)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine62" unique_id=443407385]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine62" unique_id=1495908144]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine62" unique_id=1603272830]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ji2t4")
+
+[node name="Tree92" type="StaticBody2D" parent="Props" unique_id=1077040927]
+position = Vector2(22, 564)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree92" unique_id=2051493532]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree92" unique_id=829037892]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree92" unique_id=729739462]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_kunlk")
+
+[node name="Pine63" type="StaticBody2D" parent="Props" unique_id=1974783110]
+position = Vector2(736, 544)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Pine63" unique_id=973080009]
+position = Vector2(3, -2)
+scale = Vector2(1.06875, 1.06875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Pine63" unique_id=212390057]
+texture = ExtResource("24_xgrec")
+centered = false
+offset = Vector2(-19, -70)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Pine63" unique_id=1103548319]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_j8o6c")
+
+[node name="Tree93" type="StaticBody2D" parent="Props" unique_id=1230231327]
+position = Vector2(718, 563)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Tree93" unique_id=1887709329]
+position = Vector2(3, -2)
+scale = Vector2(1.8, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Tree93" unique_id=823732518]
+texture = ExtResource("19_8agg4")
+centered = false
+offset = Vector2(-32, -78)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Tree93" unique_id=1775180651]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_7p4hu")
+
+[node name="Bush22" type="StaticBody2D" parent="Props" unique_id=987401683]
+position = Vector2(336, 30)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush22" unique_id=801344972]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush22" unique_id=536777796]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush22" unique_id=877255913]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_wnmmy")
+
+[node name="Bush23" type="StaticBody2D" parent="Props" unique_id=1688616860]
+position = Vector2(332, 58)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush23" unique_id=461492967]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush23" unique_id=972564395]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush23" unique_id=1519445130]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_rgsaw")
+
+[node name="Bush24" type="StaticBody2D" parent="Props" unique_id=1320033770]
+position = Vector2(416, 30)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush24" unique_id=1717496734]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush24" unique_id=800677721]
+texture = ExtResource("6_l82s5")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush24" unique_id=1469469912]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_b1p7v")
+
+[node name="Bush25" type="StaticBody2D" parent="Props" unique_id=1459505759]
+position = Vector2(420, 58)
+
+[node name="Shadow" type="Sprite2D" parent="Props/Bush25" unique_id=429882233]
+position = Vector2(3, -2)
+scale = Vector2(0.84375, 0.84375)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/Bush25" unique_id=869770063]
+texture = ExtResource("5_vmbtv")
+centered = false
+offset = Vector2(-15, -22)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/Bush25" unique_id=692262724]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_n7i7m")
+
+[node name="HouseRed" type="StaticBody2D" parent="Props" unique_id=1600921475]
+position = Vector2(152, 448)
+
+[node name="Sprite" type="Sprite2D" parent="Props/HouseRed" unique_id=404174668]
+texture = ExtResource("25_vkcjd")
+centered = false
+offset = Vector2(-56, -122)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/HouseRed" unique_id=184967594]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_vxdkp")
+
+[node name="Door" type="Area2D" parent="Props/HouseRed" unique_id=1223501000]
+position = Vector2(0, 2)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "door_eli"
+prompt_height = 44.0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/HouseRed/Door" unique_id=1905942931]
+shape = SubResource("RectangleShape2D_n5236")
+
+[node name="HouseBlue" type="StaticBody2D" parent="Props" unique_id=1257461917]
+position = Vector2(168, 224)
+
+[node name="Sprite" type="Sprite2D" parent="Props/HouseBlue" unique_id=1478166898]
+texture = ExtResource("27_i7cvc")
+centered = false
+offset = Vector2(-59, -122)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/HouseBlue" unique_id=1801316809]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_0w7r8")
+
+[node name="Door" type="Area2D" parent="Props/HouseBlue" unique_id=1771209260]
+position = Vector2(0, 2)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "door_elder"
+prompt_height = 44.0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/HouseBlue/Door" unique_id=56405420]
+shape = SubResource("RectangleShape2D_5fqwh")
+
+[node name="HouseBakery" type="StaticBody2D" parent="Props" unique_id=1647510031]
+position = Vector2(584, 224)
+
+[node name="Sprite" type="Sprite2D" parent="Props/HouseBakery" unique_id=211919986]
+texture = ExtResource("28_p63xb")
+centered = false
+offset = Vector2(-56, -122)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/HouseBakery" unique_id=1778277771]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_p2fgh")
+
+[node name="Door" type="Area2D" parent="Props/HouseBakery" unique_id=181858078]
+position = Vector2(0, 2)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "door_bakery"
+prompt_height = 44.0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/HouseBakery/Door" unique_id=522028715]
+shape = SubResource("RectangleShape2D_j8co1")
+
+[node name="HouseShop" type="StaticBody2D" parent="Props" unique_id=374912595]
+position = Vector2(600, 448)
+
+[node name="Sprite" type="Sprite2D" parent="Props/HouseShop" unique_id=1427345617]
+texture = ExtResource("29_o6rsn")
+centered = false
+offset = Vector2(-56, -122)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/HouseShop" unique_id=1314314935]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_yfh1u")
+
+[node name="Door" type="Area2D" parent="Props/HouseShop" unique_id=1672681232]
+position = Vector2(0, 2)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "door_workshop"
+prompt_height = 44.0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/HouseShop/Door" unique_id=111267624]
+shape = SubResource("RectangleShape2D_xb2hn")
+
+[node name="LanternDark" type="StaticBody2D" parent="Props" unique_id=1568179552]
+position = Vector2(376, 310)
+
+[node name="Shadow" type="Sprite2D" parent="Props/LanternDark" unique_id=1071461476]
+position = Vector2(3, -2)
+scale = Vector2(1.575, 1.4)
+texture = ExtResource("3_ilnrf")
+
+[node name="Sprite" type="Sprite2D" parent="Props/LanternDark" unique_id=2129027332]
+texture = ExtResource("30_is6hx")
+centered = false
+offset = Vector2(-28, -104)
+
+[node name="Shape" type="CollisionShape2D" parent="Props/LanternDark" unique_id=1583407885]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_i5n4g")
+
+[node name="Look" type="Area2D" parent="Props/LanternDark" unique_id=853223336]
+position = Vector2(0, -8)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "great_lantern"
+prompt_height = 60.0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/LanternDark/Look" unique_id=510307516]
+shape = SubResource("RectangleShape2D_n6j67")
+
+[node name="ForestGate" type="StaticBody2D" parent="Props" unique_id=1496133292]
+position = Vector2(376, 96)
+script = ExtResource("31_gnn84")
+
+[node name="Sprite" type="Sprite2D" parent="Props/ForestGate" unique_id=1209099332]
+texture = ExtResource("32_grevu")
+centered = false
+offset = Vector2(-38, -64)
+
+[node name="LeftPillar" type="CollisionShape2D" parent="Props/ForestGate" unique_id=2096824835]
+position = Vector2(-28, -6)
+shape = SubResource("RectangleShape2D_wao3c")
+
+[node name="RightPillar" type="CollisionShape2D" parent="Props/ForestGate" unique_id=1822027538]
+position = Vector2(28, -6)
+shape = SubResource("RectangleShape2D_ruwra")
+
+[node name="Doors" type="CollisionShape2D" parent="Props/ForestGate" unique_id=749519020]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_yrnao")
+
+[node name="Lock" type="Area2D" parent="Props/ForestGate" unique_id=942214608]
+position = Vector2(0, 2)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "gate"
+gone_when_flag = "gate_open"
+prompt_height = 40.0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/ForestGate/Lock" unique_id=1106889286]
+shape = SubResource("RectangleShape2D_lnmjy")
+
+[node name="ReadSign" type="Area2D" parent="Props" unique_id=424770888]
+position = Vector2(449, 128)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "sign"
+prompt_height = 36.0
+
+[node name="Shape" type="CollisionShape2D" parent="Props/ReadSign" unique_id=398014538]
+shape = SubResource("RectangleShape2D_nrmbt")
+
+[node name="FromEli" type="Marker2D" parent="." unique_id=163247368]
+position = Vector2(152, 462)
+
+[node name="FromElder" type="Marker2D" parent="." unique_id=45763884]
+position = Vector2(168, 238)
+
+[node name="FromBakery" type="Marker2D" parent="." unique_id=47189315]
+position = Vector2(584, 238)
+
+[node name="FromWorkshop" type="Marker2D" parent="." unique_id=584869610]
+position = Vector2(600, 462)
+
+[node name="ShadeBaker" type="StaticBody2D" parent="." unique_id=230441061]
+position = Vector2(525, 269)
+script = ExtResource("33_ll40f")
+
+[node name="Shadow" type="Sprite2D" parent="ShadeBaker" unique_id=937262208]
+position = Vector2(2, 0)
+scale = Vector2(0.6875, 0.6875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Body" type="Sprite2D" parent="ShadeBaker" unique_id=1902266972]
+texture = ExtResource("34_fxqvm")
+centered = false
+offset = Vector2(-16, -32)
+hframes = 4
+script = ExtResource("35_1ckbh")
+frames_per_second = 3.0
+
+[node name="Eyes" type="Sprite2D" parent="ShadeBaker" unique_id=864817695]
+material = SubResource("CanvasItemMaterial_ut8v3")
+texture = ExtResource("36_wawnh")
+centered = false
+offset = Vector2(-16, -32)
+hframes = 4
+
+[node name="Shape" type="CollisionShape2D" parent="ShadeBaker" unique_id=631851634]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_p65dd")
+
+[node name="Look" type="Area2D" parent="ShadeBaker" unique_id=233732450]
+position = Vector2(0, -6)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "shade_bakery"
+prompt_height = 32.0
+
+[node name="Shape" type="CollisionShape2D" parent="ShadeBaker/Look" unique_id=741446955]
+shape = SubResource("RectangleShape2D_a7iln")
+
+[node name="ShadeChild" type="StaticBody2D" parent="." unique_id=726738180]
+position = Vector2(465, 463)
+script = ExtResource("33_ll40f")
+
+[node name="Shadow" type="Sprite2D" parent="ShadeChild" unique_id=356640873]
+position = Vector2(2, 0)
+scale = Vector2(0.6875, 0.6875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Body" type="Sprite2D" parent="ShadeChild" unique_id=37110388]
+texture = ExtResource("37_quchj")
+centered = false
+offset = Vector2(-16, -32)
+hframes = 4
+script = ExtResource("35_1ckbh")
+frames_per_second = 3.0
+
+[node name="Eyes" type="Sprite2D" parent="ShadeChild" unique_id=80060932]
+material = SubResource("CanvasItemMaterial_cntti")
+texture = ExtResource("38_p0w3s")
+centered = false
+offset = Vector2(-16, -32)
+hframes = 4
+
+[node name="Shape" type="CollisionShape2D" parent="ShadeChild" unique_id=1740091695]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_j7yfe")
+
+[node name="Look" type="Area2D" parent="ShadeChild" unique_id=68903670]
+position = Vector2(0, -6)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "shade_pond"
+prompt_height = 32.0
+
+[node name="Shape" type="CollisionShape2D" parent="ShadeChild/Look" unique_id=1853821580]
+shape = SubResource("RectangleShape2D_wx38u")
+
+[node name="ShadeElder" type="StaticBody2D" parent="." unique_id=1723432755]
+position = Vector2(312, 139)
+script = ExtResource("33_ll40f")
+
+[node name="Shadow" type="Sprite2D" parent="ShadeElder" unique_id=161694507]
+position = Vector2(2, 0)
+scale = Vector2(0.6875, 0.6875)
+texture = ExtResource("3_ilnrf")
+
+[node name="Body" type="Sprite2D" parent="ShadeElder" unique_id=812659316]
+texture = ExtResource("39_mmpd3")
+centered = false
+offset = Vector2(-16, -32)
+hframes = 4
+script = ExtResource("35_1ckbh")
+frames_per_second = 3.0
+
+[node name="Eyes" type="Sprite2D" parent="ShadeElder" unique_id=1784806813]
+material = SubResource("CanvasItemMaterial_y61t8")
+texture = ExtResource("40_tjlu1")
+centered = false
+offset = Vector2(-16, -32)
+hframes = 4
+
+[node name="Shape" type="CollisionShape2D" parent="ShadeElder" unique_id=479246685]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_jaj0s")
+
+[node name="Look" type="Area2D" parent="ShadeElder" unique_id=787310975]
+position = Vector2(0, -6)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("26_yyoxn")
+event = "shade_gate"
+prompt_height = 32.0
+
+[node name="Shape" type="CollisionShape2D" parent="ShadeElder/Look" unique_id=636968007]
+shape = SubResource("RectangleShape2D_xsrx2")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1864088355]
+
+[node name="Left" type="CollisionShape2D" parent="Walls" unique_id=1309498158]
+position = Vector2(-8, 272)
+shape = SubResource("RectangleShape2D_pinqb")
+
+[node name="Right" type="CollisionShape2D" parent="Walls" unique_id=1491733443]
+position = Vector2(744, 272)
+shape = SubResource("RectangleShape2D_berxq")
+
+[node name="Top" type="CollisionShape2D" parent="Walls" unique_id=608860801]
+position = Vector2(368, -8)
+shape = SubResource("RectangleShape2D_axobs")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls" unique_id=2008450778]
+position = Vector2(368, 552)
+shape = SubResource("RectangleShape2D_w07bs")
+
+[node name="RoadLeft" type="CollisionShape2D" parent="Walls" unique_id=603791519]
+position = Vector2(343, 45)
+shape = SubResource("RectangleShape2D_5lwls")
+
+[node name="RoadRight" type="CollisionShape2D" parent="Walls" unique_id=899198867]
+position = Vector2(409, 45)
+shape = SubResource("RectangleShape2D_ccay2")
+
+[node name="ToForest" type="Area2D" parent="." unique_id=2078992508]
+position = Vector2(376, 14)
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("26_yyoxn")
+event = "to_forest"
+walk_in = true
+
+[node name="Shape" type="CollisionShape2D" parent="ToForest" unique_id=1560588895]
+shape = SubResource("RectangleShape2D_arssy")
+
+[node name="Start" type="Marker2D" parent="." unique_id=841912642]
+position = Vector2(152, 462)
+
+[node name="FromForest" type="Marker2D" parent="." unique_id=1694927917]
+position = Vector2(376, 44)
+
+[node name="NightTint" type="CanvasModulate" parent="." unique_id=569246185]
+color = Color(0.23921569, 0.2901961, 0.5019608, 1)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1816301034 instance=ExtResource("41_66y3a")]
+position = Vector2(152, 462)
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("42_c8b7s")
